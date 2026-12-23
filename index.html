@@ -1,0 +1,2814 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;unsafe-inline&#39; blob:; style-src &#39;unsafe-inline&#39;; img-src data: blob:; font-src data:; media-src data: blob:; connect-src &#39;none&#39;; frame-src &#39;none&#39;; form-action &#39;none&#39;; base-uri &#39;none&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Literário</title>
+<style data-house>/*
+  The house base, version 2: the rules every assembled artifact page starts from.
+  The assembler places this sheet before the body, so a <style> block in the body
+  that sets a token below wins. The token and class names are a fixed catalogue
+  (ARTIFACT_BASE_VERSION in ../artifacts.constant.ts); renaming one breaks pages
+  that are already stored and the playbook that teaches the names.
+
+  Direction: a quiet working document. Plain elements carry the look, so plain
+  semantic HTML already reads well; colour marks state and links, never decor.
+  The one colour comes from --brand: the accent, surfaces and lines derive from it.
+  Cards are bordered, never shadowed; callouts are tinted, never side-striped.
+  System fonts only: the page runs with no network.
+*/
+
+/*
+  A Japanese, Chinese or Korean face draws Cyrillic and Latin letters full-width,
+  so a sentence set in one reads as spaced out letter by letter. These names stand
+  for CJK code points only: a page that names one for a mood still sets its other
+  text in the next face of its stack. A name that matches no installed face leaves
+  its CJK text to the next face too.
+*/
+@font-face{font-family:"Hiragino Mincho ProN";src:local("Hiragino Mincho ProN"),local("HiraMinProN-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Mincho Pro";src:local("Hiragino Mincho Pro"),local("HiraMinPro-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Kaku Gothic ProN";src:local("Hiragino Kaku Gothic ProN"),local("HiraKakuProN-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Kaku Gothic Pro";src:local("Hiragino Kaku Gothic Pro"),local("HiraKakuPro-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Sans";src:local("Hiragino Sans"),local("HiraginoSans-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Maru Gothic ProN";src:local("Hiragino Maru Gothic ProN"),local("HiraMaruProN-W4");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Yu Mincho";src:local("Yu Mincho"),local("YuMincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"YuMincho";src:local("YuMincho"),local("Yu Mincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Yu Gothic";src:local("Yu Gothic"),local("YuGothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"YuGothic";src:local("YuGothic"),local("Yu Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Meiryo";src:local("Meiryo");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS Mincho";src:local("MS Mincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS PMincho";src:local("MS PMincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS Gothic";src:local("MS Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS PGothic";src:local("MS PGothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif JP";src:local("Noto Serif JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans JP";src:local("Noto Sans JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif CJK JP";src:local("Noto Serif CJK JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans CJK JP";src:local("Noto Sans CJK JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"PingFang SC";src:local("PingFang SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"PingFang TC";src:local("PingFang TC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Songti SC";src:local("Songti SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"STSong";src:local("STSong");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"SimSun";src:local("SimSun");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Microsoft YaHei";src:local("Microsoft YaHei");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif SC";src:local("Noto Serif SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans SC";src:local("Noto Sans SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Apple SD Gothic Neo";src:local("Apple SD Gothic Neo");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Malgun Gothic";src:local("Malgun Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans KR";src:local("Noto Sans KR");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f6;
+  --text: #252a2c;
+  --muted: #5f6b73;
+  --border: #e3e6e8;
+  --brand: #3a68de;
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+  --good: #2b764d;
+  --warn: #ab4e08;
+  --bad: #c62a28;
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    "Hiragino Sans", "Yu Gothic", Meiryo, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK JP",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 0.5rem;
+  --chart-1: #3a68de;
+  --chart-2: #13917f;
+  --chart-3: #d97b0d;
+  --chart-4: #c2417a;
+  --chart-5: #7656c2;
+  --chart-6: #5f6b73;
+}
+
+/*
+  The dark set and the pin weigh no more than :root, so a page's own :root
+  (after this sheet) still sets its own colours on a page pinned dark.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --bg: #0a0a0a;
+    --surface: #151819;
+    --text: #e3e6e8;
+    --muted: #9ea7ad;
+    --border: #262626;
+    --accent: #60a5fa;
+    --accent-contrast: #0a0a0a;
+    --good: #4db27c;
+    --warn: #f59e0b;
+    --bad: #f26b69;
+    --chart-1: #60a5fa;
+    --chart-2: #34c3ab;
+    --chart-3: #f5a524;
+    --chart-4: #e0679d;
+    --chart-5: #a48be6;
+    --chart-6: #9ea7ad;
+  }
+}
+
+:root:where([data-theme="dark"]) {
+  --bg: #0a0a0a;
+  --surface: #151819;
+  --text: #e3e6e8;
+  --muted: #9ea7ad;
+  --border: #262626;
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+  --good: #4db27c;
+  --warn: #f59e0b;
+  --bad: #f26b69;
+  --chart-1: #60a5fa;
+  --chart-2: #34c3ab;
+  --chart-3: #f5a524;
+  --chart-4: #e0679d;
+  --chart-5: #a48be6;
+  --chart-6: #9ea7ad;
+}
+
+/* ---- Plain elements ---------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute beats every layout class (.stack, .grid, .row show by display). */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/*
+  Running text keeps normal tracking whatever the page sets: wide tracking suits a
+  short uppercase label and pulls a sentence apart, Cyrillic and CJK most of all.
+  A label keeps its tracking as `.eyebrow` or a span.
+*/
+:is(p, li, td, th, dd, dt, blockquote, figcaption):not(.eyebrow) {
+  letter-spacing: normal !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+strong,
+b {
+  font-weight: 650;
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+mark {
+  background: color-mix(in srgb, var(--warn) 22%, var(--bg));
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+  max-width: 72ch;
+}
+
+li + li {
+  margin-top: 0.25rem;
+}
+
+li > ul,
+li > ol {
+  margin: 0.25rem 0 0;
+}
+
+dl {
+  margin: 0 0 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: var(--surface);
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+}
+
+pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+details {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+details > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+thead th {
+  border-bottom-color: color-mix(in srgb, var(--text) 25%, var(--bg));
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+tfoot td,
+tfoot th {
+  border-top: 1px solid color-mix(in srgb, var(--text) 25%, var(--bg));
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/*
+  Every button's ground, with no weight: a page's own button that sets no
+  ground reads on the house surface, not the browser's button face, and any
+  page rule still wins. Colours only; the button look is under Controls.
+*/
+:where(button) {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  padding: 0.375rem 0.625rem;
+}
+
+/* ---- The catalogue ----------------------------------------------------- */
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header {
+  margin: 0 0 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.page-header > :last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lede {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.section {
+  margin: 2.5rem 0;
+}
+
+.section > :first-child {
+  margin-top: 0;
+}
+
+.section > :last-child {
+  margin-bottom: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.grid > * {
+  min-width: 0;
+  margin-top: 0;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 56rem) {
+  .grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .grid.cols-2,
+  .grid.cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  /* Its own text colour: inside a deep band it would inherit the band's light text. */
+  color: var(--text);
+}
+
+.grid > .card {
+  margin-bottom: 0;
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card > h2,
+.card > h3,
+.card > h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--border);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  /* As a card: its own ground, its own text colour, inside a deep band too. */
+  color: var(--text);
+}
+
+.kpi-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.kpi-value {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta.up {
+  color: var(--good);
+}
+
+.kpi-delta.down {
+  color: var(--bad);
+}
+
+.callout {
+  --callout-tone: var(--accent);
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--callout-tone) 35%, var(--bg));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--callout-tone) 7%, var(--bg));
+}
+
+.callout > :first-child {
+  margin-top: 0;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout > strong:first-child,
+.callout > b:first-child {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.callout.info {
+  --callout-tone: var(--accent);
+}
+
+.callout.success {
+  --callout-tone: var(--good);
+}
+
+.callout.warn {
+  --callout-tone: var(--warn);
+}
+
+.callout.danger {
+  --callout-tone: var(--bad);
+}
+
+.badge {
+  --badge-tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--badge-tone) 35%, var(--bg));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--badge-tone) 9%, var(--bg));
+  color: color-mix(in srgb, var(--badge-tone) 80%, var(--text));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.badge.info {
+  --badge-tone: var(--accent);
+}
+
+.badge.success {
+  --badge-tone: var(--good);
+}
+
+.badge.warn {
+  --badge-tone: var(--warn);
+}
+
+.badge.danger {
+  --badge-tone: var(--bad);
+}
+
+.table-wrap {
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table-wrap > table {
+  margin: 0;
+}
+
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  padding-left: 1rem;
+}
+
+.table-wrap th:last-child,
+.table-wrap td:last-child {
+  padding-right: 1rem;
+}
+
+.table-wrap thead th {
+  background: var(--surface);
+}
+
+table[data-sortable] thead th {
+  cursor: pointer;
+  user-select: none;
+}
+
+table[data-sortable] thead th:hover {
+  color: var(--text);
+}
+
+table[data-sortable] thead th::after {
+  content: "\2195";
+  display: inline-block;
+  margin-left: 0.35em;
+  opacity: 0.35;
+}
+
+table[data-sortable] thead th[aria-sort="ascending"]::after {
+  content: "\2191";
+  opacity: 1;
+}
+
+table[data-sortable] thead th[aria-sort="descending"]::after {
+  content: "\2193";
+  opacity: 1;
+}
+
+[data-tabs] {
+  margin: 0 0 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs > [data-tab] {
+  min-height: 0;
+  border-radius: 0;
+  margin-bottom: -1px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabs > [data-tab]:hover {
+  color: var(--text);
+}
+
+.tabs > [data-tab][aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+[data-panel][hidden] {
+  display: none;
+}
+
+[data-panel] > :first-child {
+  margin-top: 0;
+}
+
+.chart {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.chart > :first-child {
+  margin-top: 0;
+}
+
+.chart > :last-child {
+  margin-bottom: 0;
+}
+
+.chart canvas {
+  display: block;
+  width: 100%;
+}
+
+.sources {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sources h2,
+.sources h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.sources ol,
+.sources ul {
+  max-width: none;
+}
+
+.sources a {
+  word-break: break-word;
+}
+
+/* A bare table scrolls inside itself on a phone instead of widening the page. */
+@media (max-width: 40rem) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .table-wrap > table {
+    display: table;
+  }
+}
+
+/* ---- The one-colour theme ---------------------------------------------- */
+/*
+  A page recolours itself by setting --brand. The accent is that colour made
+  dark enough for a light ground and light enough for a dark one, so the fixed
+  text-on-accent colours stay readable. Surfaces and lines lean toward it.
+  Proven on 14 colours in both modes (the palette sweep of the baseline).
+*/
+
+@supports (color: oklch(from red min(l, 0.53) c h)) and (color: oklch(from red max(l, 0.72) c h)) {
+  :root {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+    --surface: color-mix(in oklch, var(--brand) 5%, #f6f7f7);
+    --border: color-mix(in oklch, var(--brand) 9%, #e3e6e8);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      --accent: oklch(from var(--brand) max(l, 0.72) c h);
+      --surface: color-mix(in oklch, var(--brand) 7%, #151819);
+      --border: color-mix(in oklch, var(--brand) 12%, #262626);
+    }
+  }
+
+  :root:where([data-theme="dark"]) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+    --surface: color-mix(in oklch, var(--brand) 7%, #151819);
+    --border: color-mix(in oklch, var(--brand) 12%, #262626);
+  }
+}
+
+/* A page pinned to one look by the assembler (./page-theme.ts). */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* ---- Controls ---------------------------------------------------------- */
+/*
+  Tool and showpiece pages only: a document, which every page stored before
+  levels is, keeps the look of its own `.field` or `.primary`. The scope adds
+  no weight; `.row`, `.num` and a button with no class serve any page. The
+  button look reaches a button with no class and the house's own button
+  classes, never a page's own `.option` button through a property it did not set.
+*/
+
+button:where(:not([class])),
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.primary, .danger, .chip, .tick) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:where(:not([class])):hover,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn:hover,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.primary, .danger, .chip, .tick):hover {
+  border-color: color-mix(in srgb, var(--text) 35%, var(--bg));
+}
+
+button:where(:not([class])):disabled,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.btn, .primary, .danger, .chip, .tick):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) button.primary,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) button.danger,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn.danger {
+  border-color: var(--bad);
+  background: var(--bg);
+  color: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) :is(input, select, textarea) {
+  min-height: 2.25rem;
+  max-width: 100%;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) input:is([type="range"], [type="checkbox"], [type="radio"]) {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  font-weight: 550;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .field > :is(input, select, textarea) {
+  width: 100%;
+  font-weight: 400;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+}
+
+.row > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair > input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair > input:not([type="range"]) {
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chip {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg {
+  display: inline-flex;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button {
+  min-height: 2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  font-weight: 500;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button + button {
+  border-left: 1px solid var(--border);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .result {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .result small {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.35em;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter {
+  height: 0.5rem;
+  margin: 0 0 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter.danger > span {
+  background: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  background: var(--bg);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick[aria-pressed="true"]::after {
+  content: "\2713";
+  font-weight: 700;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .status {
+  min-height: 1.25rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .status.danger {
+  color: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .empty {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Levels ------------------------------------------------------------ */
+
+body[data-level="tool"] {
+  max-width: 60rem;
+}
+
+body[data-level="showpiece"] {
+  max-width: none;
+  padding: 0;
+}
+
+/*
+  Every top-level block of a showpiece is full width. A band centres its
+  content in a 68rem column; any other block keeps its own max-width and
+  gets only an edge, with no weight, so the page's own padding wins.
+*/
+:where(body[data-level="showpiece"] > *) {
+  padding-inline: 1.25rem;
+}
+
+:where(body[data-level="showpiece"]) > .band {
+  padding-inline: max(1.25rem, calc((100% - 68rem) / 2));
+}
+
+/* No more weight than the base button rule it reshapes: a page's own `.x button` rule wins. */
+:where(body[data-level="showpiece"]) button:where(:not([class])),
+:where(body[data-level="showpiece"]) .btn,
+:where(body[data-level="showpiece"]) button:where(.primary, .danger) {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+}
+
+/* ---- Showpiece pieces -------------------------------------------------- */
+/* Showpiece pages only, as the controls above: the scope adds no weight. */
+
+:where(body[data-level="showpiece"]) .band {
+  margin: 0;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+:where(body[data-level="showpiece"]) .band > :first-child {
+  margin-top: 0;
+}
+
+:where(body[data-level="showpiece"]) .band > :last-child {
+  margin-bottom: 0;
+}
+
+:where(body[data-level="showpiece"]) .band > h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.015em;
+}
+
+:where(body[data-level="showpiece"]) .band.alt {
+  background: var(--surface);
+}
+
+:where(body[data-level="showpiece"]) .band.deep,
+:where(body[data-level="showpiece"]) .featured {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+/*
+  An inverted ground is the other mode's ground, so it takes the other mode's
+  accent: accent text and a primary button on it stay readable. A card, key
+  figure or chart inside it has the page's own ground again, and its accent.
+*/
+:where(body[data-level="showpiece"]) :where(.band.deep, .featured) {
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+}
+
+:where(body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: var(--brand);
+    --accent-contrast: #ffffff;
+  }
+
+  :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: #60a5fa;
+    --accent-contrast: #0a0a0a;
+  }
+}
+
+:where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) {
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+}
+
+:where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+}
+
+@supports (color: oklch(from red min(l, 0.53) c h)) and (color: oklch(from red max(l, 0.72) c h)) {
+  :where(body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+  }
+
+  :where(body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) {
+      --accent: oklch(from var(--brand) min(l, 0.53) c h);
+    }
+
+    :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+      --accent: oklch(from var(--brand) max(l, 0.72) c h);
+    }
+  }
+
+  :where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+  }
+
+  :where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+  }
+}
+
+:where(body[data-level="showpiece"]) .band.accent {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Text on an inverted or accent ground takes that ground's own text colour. */
+:where(body[data-level="showpiece"]) :is(.band.deep, .band.accent, .featured) :is(h1, h2, h3, h4, .lede, .eyebrow, .muted, .hint, .result, .result small, .kpi-label, .kpi-value, a:not(.btn)) {
+  color: inherit;
+}
+
+:where(body[data-level="showpiece"]) .band.accent :is(button, .btn).primary {
+  border-color: var(--accent-contrast);
+  background: var(--accent-contrast);
+  color: var(--accent);
+}
+
+:where(body[data-level="showpiece"]) .hero {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+:where(body[data-level="showpiece"]) .hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+:where(body[data-level="showpiece"]) .hero .lede {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+:where(body[data-level="showpiece"]) .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+:where(body[data-level="showpiece"]) .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.5rem;
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+:where(body[data-level="showpiece"]) .steps > * {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 2px solid currentcolor;
+  counter-increment: step;
+}
+
+:where(body[data-level="showpiece"]) .steps > *::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+:where(body[data-level="showpiece"]) .steps > * > :first-child {
+  margin-top: 0;
+}
+
+:where(body[data-level="showpiece"]) .center {
+  text-align: center;
+}
+
+:where(body[data-level="showpiece"]) .center > * {
+  margin-inline: auto;
+}
+
+:where(body[data-level="showpiece"]) .center .actions {
+  justify-content: center;
+}
+
+/* ---- Print ------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f6;
+    --text: #111111;
+    --muted: #4b555c;
+    --border: #d5d9dc;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .card,
+  .kpi,
+  .kpis,
+  .callout,
+  .chart,
+  figure,
+  pre,
+  blockquote,
+  tr {
+    break-inside: avoid;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  [data-panel][hidden] {
+    display: block !important;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .sources a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<script>// The house runtime, inlined into the head of every final artifact page (see
+// ./assemble-artifact-page.ts). It runs in a sandboxed frame with an opaque
+// origin and no network: it talks only to the parent frame, by postMessage.
+// Behaviours are switched on by attribute, never by a call from the page:
+//   table[data-sortable]                      click a header to sort
+//   [data-tabs] > .tabs > [data-tab="x"]      selects [data-panel="x"] in the same [data-tabs]
+// Messages to the parent: artifact:ready,
+// artifact:error { code: "navigation_blocked" | "script_error", message },
+// artifact:open-link { href },
+// artifact:interaction { interaction_type: "click" | "key" | "touch" } (once per load).
+;(() => {
+  const post = (message) => {
+    try {
+      window.parent.postMessage(message, "*")
+    } catch (_error) {
+      // A detached frame has no parent to tell.
+    }
+    return undefined
+  }
+
+  // ---- Storage: the sandbox throws on localStorage; pages get a stand-in
+  // that lives as long as the page does.
+  const memoryStorage = () => {
+    const items = new Map()
+    const storage = {
+      getItem: (key) => {
+        const value = items.get(String(key))
+        return value === undefined ? null : value
+      },
+      setItem: (key, value) => {
+        items.set(String(key), String(value))
+        return undefined
+      },
+      removeItem: (key) => {
+        items.delete(String(key))
+        return undefined
+      },
+      clear: () => {
+        items.clear()
+        return undefined
+      },
+      key: (index) => {
+        const keys = Array.from(items.keys())
+        return index >= 0 && index < keys.length ? keys[index] : null
+      },
+    }
+    Object.defineProperty(storage, "length", {
+      get: () => {
+        return items.size
+      },
+    })
+    return storage
+  }
+
+  for (const name of ["localStorage", "sessionStorage"]) {
+    try {
+      Object.defineProperty(window, name, {
+        configurable: true,
+        enumerable: true,
+        value: memoryStorage(),
+      })
+    } catch (_error) {
+      // Left as the browser gave it.
+    }
+  }
+
+  // ---- Errors and readiness.
+  const describe = (value) => {
+    if (value && typeof value.message === "string") return value.message
+    try {
+      return String(value)
+    } catch (_error) {
+      return "Unknown error"
+    }
+  }
+
+  // `code` is what the host words for the user, in their language; `message`
+  // is the browser's own text, in the browser's language, a technical detail.
+  // The sandbox has no allow-top-navigation, so a page that moves the top or
+  // parent frame throws a SecurityError that names the navigation or Location.
+  const classify = (value, message) => {
+    if (
+      value &&
+      value.name === "SecurityError" &&
+      /navigat|location/i.test(message)
+    )
+      return "navigation_blocked"
+    return "script_error"
+  }
+
+  const report = (value) => {
+    const message = describe(value)
+    post({ type: "artifact:error", code: classify(value, message), message })
+    return undefined
+  }
+
+  window.addEventListener("error", (event) => {
+    return report(event.error || event.message)
+  })
+  window.addEventListener("unhandledrejection", (event) => {
+    return report(event.reason)
+  })
+
+  // ---- The first interaction, once per load: was the page used or only
+  // looked at. A touch comes before the click it also makes, so it names it.
+  const firstInteraction = [
+    ["touchstart", "touch"],
+    ["click", "click"],
+    ["keydown", "key"],
+  ].map(([name, interactionType]) => {
+    const handler = () => {
+      for (const [other, otherHandler] of firstInteraction) {
+        document.removeEventListener(other, otherHandler, true)
+      }
+      post({ type: "artifact:interaction", interaction_type: interactionType })
+      return undefined
+    }
+    return [name, handler]
+  })
+  for (const [name, handler] of firstInteraction) {
+    document.addEventListener(name, handler, { capture: true, passive: true })
+  }
+
+  // ---- The link bridge: an outbound link is opened by the host, after the
+  // visitor confirms it there. In-page anchors keep scrolling the page.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target
+      const link = target?.closest ? target.closest("a[href]") : null
+      if (!link) return undefined
+      const raw = (link.getAttribute("href") || "").trim()
+      if (raw.startsWith("#")) return undefined
+      event.preventDefault()
+      let url = null
+      try {
+        url = new URL(raw, "https://invalid.invalid/")
+      } catch (_error) {
+        return undefined
+      }
+      if (url.hostname === "invalid.invalid") return undefined
+      if (
+        url.protocol === "http:" ||
+        url.protocol === "https:" ||
+        url.protocol === "mailto:"
+      ) {
+        post({ type: "artifact:open-link", href: url.href })
+      }
+      return undefined
+    },
+    true,
+  )
+
+  // ---- Sortable tables.
+  const cellValue = (row, index) => {
+    const cell = row.cells[index]
+    if (!cell) return ""
+    const explicit = cell.getAttribute("data-value")
+    return (explicit === null ? cell.textContent || "" : explicit).trim()
+  }
+
+  const asNumber = (text) => {
+    const cleaned = text
+      .replace(/[\s,$\u20ac\u00a3\u00a5%]/g, "")
+      .replace(/\u2212/g, "-")
+    if (
+      cleaned === "" ||
+      !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(cleaned)
+    )
+      return null
+    return Number(cleaned)
+  }
+
+  const compareCells = (left, right) => {
+    const a = asNumber(left)
+    const b = asNumber(right)
+    if (a !== null && b !== null) return a - b
+    return left.localeCompare(right, undefined, {
+      numeric: true,
+      sensitivity: "base",
+    })
+  }
+
+  const setupSortable = (table) => {
+    const head = table.tHead ? table.tHead.rows[0] : null
+    const body = table.tBodies[0]
+    if (!head || !body) return undefined
+    const headers = Array.from(head.cells)
+    headers.forEach((header, index) => {
+      header.tabIndex = 0
+      const sort = () => {
+        const descending = header.getAttribute("aria-sort") === "ascending"
+        for (const other of headers) other.removeAttribute("aria-sort")
+        header.setAttribute(
+          "aria-sort",
+          descending ? "descending" : "ascending",
+        )
+        const rows = Array.from(body.rows)
+        rows.sort((x, y) => {
+          const order = compareCells(cellValue(x, index), cellValue(y, index))
+          return descending ? -order : order
+        })
+        for (const row of rows) body.appendChild(row)
+        return undefined
+      }
+      header.addEventListener("click", sort)
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          sort()
+        }
+        return undefined
+      })
+    })
+    return undefined
+  }
+
+  // ---- Tabs: [data-tab="x"] selects [data-panel="x"] inside the same [data-tabs].
+  let tabIds = 0
+  const setupTabs = (container) => {
+    const own = (element) => {
+      return element.closest("[data-tabs]") === container
+    }
+    const tabs = Array.from(container.querySelectorAll("[data-tab]")).filter(
+      own,
+    )
+    const panels = Array.from(
+      container.querySelectorAll("[data-panel]"),
+    ).filter(own)
+    if (tabs.length === 0) return undefined
+    const row = tabs[0].parentElement
+    if (row) row.setAttribute("role", "tablist")
+    const panelFor = (tab) => {
+      const key = tab.getAttribute("data-tab")
+      return (
+        panels.find((panel) => panel.getAttribute("data-panel") === key) || null
+      )
+    }
+    const select = (chosen, focus) => {
+      for (const tab of tabs) {
+        const selected = tab === chosen
+        tab.setAttribute("aria-selected", selected ? "true" : "false")
+        tab.tabIndex = selected ? 0 : -1
+      }
+      const shown = panelFor(chosen)
+      for (const panel of panels) panel.hidden = panel !== shown
+      if (focus) chosen.focus()
+      return undefined
+    }
+    for (const tab of tabs) {
+      tabIds += 1
+      tab.setAttribute("role", "tab")
+      if (tab.tagName === "BUTTON" && !tab.hasAttribute("type"))
+        tab.setAttribute("type", "button")
+      const panel = panelFor(tab)
+      if (panel) {
+        if (!panel.id) panel.id = `artifact-panel-${tabIds}`
+        if (!tab.id) tab.id = `artifact-tab-${tabIds}`
+        panel.setAttribute("role", "tabpanel")
+        panel.setAttribute("aria-labelledby", tab.id)
+        tab.setAttribute("aria-controls", panel.id)
+      }
+      tab.addEventListener("click", (event) => {
+        event.preventDefault()
+        select(tab, false)
+        return undefined
+      })
+      tab.addEventListener("keydown", (event) => {
+        const at = tabs.indexOf(tab)
+        let next = -1
+        if (event.key === "ArrowRight") next = (at + 1) % tabs.length
+        if (event.key === "ArrowLeft")
+          next = (at - 1 + tabs.length) % tabs.length
+        if (event.key === "Home") next = 0
+        if (event.key === "End") next = tabs.length - 1
+        if (next < 0) return undefined
+        event.preventDefault()
+        select(tabs[next], true)
+        return undefined
+      })
+    }
+    const initial =
+      tabs.find((tab) => tab.getAttribute("aria-selected") === "true") ||
+      tabs[0]
+    select(initial, false)
+    return undefined
+  }
+
+  // ---- Chart.js: house fonts and colours, read from the tokens when a chart
+  // is created, so a token the body's own style sets still applies.
+  const token = (name) => {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim()
+  }
+
+  const setupCharts = () => {
+    const Chart = window.Chart
+    if (!Chart || typeof Chart.register !== "function") return undefined
+    const palette = () => {
+      const colours = []
+      for (let i = 1; i <= 6; i += 1)
+        colours.push(token(`--chart-${i}`) || "#3a68de")
+      return colours
+    }
+    const perPoint = { pie: true, doughnut: true, polarArea: true }
+    Chart.register({
+      id: "artifactHouse",
+      beforeInit: () => {
+        const defaults = Chart.defaults
+        defaults.font.family = token("--font-sans") || defaults.font.family
+        defaults.color = token("--muted") || defaults.color
+        defaults.borderColor = token("--border") || defaults.borderColor
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+          defaults.animation = false
+        }
+        return undefined
+      },
+      beforeUpdate: (chart) => {
+        const colours = palette()
+        const type = chart.config.type
+        chart.data.datasets.forEach((dataset, index) => {
+          if (dataset.backgroundColor != null || dataset.borderColor != null)
+            return
+          const kind = dataset.type || type
+          if (perPoint[kind]) {
+            const count = (dataset.data || []).length
+            dataset.backgroundColor = Array.from(
+              { length: count },
+              (_value, i) => {
+                return colours[i % colours.length]
+              },
+            )
+            dataset.borderColor = token("--bg") || "#ffffff"
+            return
+          }
+          const colour = colours[index % colours.length]
+          dataset.borderColor = colour
+          dataset.backgroundColor = colour
+        })
+        return undefined
+      },
+    })
+    return undefined
+  }
+  setupCharts()
+
+  const start = () => {
+    for (const table of document.querySelectorAll("table[data-sortable]"))
+      setupSortable(table)
+    for (const container of document.querySelectorAll("[data-tabs]"))
+      setupTabs(container)
+    return undefined
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start)
+  } else {
+    start()
+  }
+  window.addEventListener("load", () => {
+    post({ type: "artifact:ready" })
+    return undefined
+  })
+})()
+</script>
+</head>
+<body data-level="tool">
+<style>
+:root{--brand:#7b5ea7;color-scheme:light;
+ --pl-bg:#f3ecfb;--pl-surface:#ffffff;--pl-soft:#e6dcf6;--pl-line:#d7c6ee;
+ --pl-text:#3b2c55;--pl-muted:#6f5a91;--pl-gold:#a97c22;--pl-rosa:#7b5ea7}
+html{background:var(--pl-bg)}
+body{background:linear-gradient(165deg,#f7f1fd,#fff9ee 55%,#fdeef2);color:var(--pl-text);min-height:100vh}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--pl-rosa)}
+h1{color:var(--pl-gold)}
+p,li,label,td,th,small{color:var(--pl-text)}
+.pg{max-width:1000px;margin:auto;padding:1rem 1rem 7rem}
+.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
+ gap:.6rem;padding:.6rem 1rem;background:rgba(255,255,255,.94);border-bottom:2px solid var(--pl-line)}
+.topbar .marca{display:flex;align-items:center;gap:.5rem;font-family:Georgia,serif;color:var(--pl-gold);font-size:1.05rem}
+.topbar .marca img{height:34px;border-radius:8px}
+.xpchip{background:var(--pl-soft);border:1.5px solid var(--pl-gold);border-radius:30px;padding:.25rem .7rem;font-weight:800;font-size:.85rem;white-space:nowrap}
+.tela{display:none}.tela.ativa{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cartao{background:var(--pl-surface);border:1.5px solid var(--pl-line);border-radius:20px;padding:1.1rem;margin-bottom:1rem;box-shadow:0 6px 18px rgba(123,94,167,.12)}
+.cartao h3{margin-bottom:.4rem}
+.grade{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cols2{display:grid;gap:.8rem;grid-template-columns:1fr}
+.faixa{background:linear-gradient(135deg,#6b3ab0,#8d5fd3 55%,#c46f8a);color:#fff;border-radius:22px;padding:1.3rem;margin-bottom:1rem}
+.faixa h2{color:var(--pl-gold);margin-bottom:.3rem}
+.faixa p{color:#fff}
+.faixa b{color:var(--pl-gold)}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:14px;font-weight:800}
+.bt{background:linear-gradient(135deg,#8d5fd3,#c46f8a);color:#fff;padding:.7rem 1.2rem;box-shadow:0 4px 12px rgba(123,94,167,.28);transition:.2s}
+.bt:hover{transform:translateY(-2px)}
+.bt.sec{background:var(--pl-soft);color:var(--pl-text);border:2px solid var(--pl-gold)}
+.bt.mini{padding:.35rem .7rem;font-size:.8rem;border-radius:10px;margin:.15rem}
+.bt.perigo{background:#8e2f43;color:#fff}
+input,select,textarea{width:100%;padding:.6rem .8rem;border-radius:12px;border:1.5px solid var(--pl-line);
+ background:#fffdff;color:var(--pl-text);font-family:inherit;font-size:.92rem;margin:.25rem 0 .6rem}
+select option{background:#fff;color:var(--pl-text)}
+label.campo{display:block;font-size:.82rem;font-weight:800;color:var(--pl-muted);margin-top:.5rem}
+.atalho{text-align:center;cursor:pointer;transition:.2s;background:var(--pl-surface)}
+.atalho:hover{transform:scale(1.03)}
+.atalho .ic{font-size:2rem}
+.barra{height:13px;background:#e9e0f5;border-radius:20px;overflow:hidden;margin:.4rem 0;border:1px solid var(--pl-line)}
+.barra div{height:100%;background:linear-gradient(90deg,#8d5fd3,#c46f8a,var(--pl-gold))}
+.taginha{display:inline-block;font-size:.72rem;padding:.2rem .55rem;border-radius:20px;background:#ece1fa;color:#5b3f8c;font-weight:800}
+.kpi{text-align:center}.kpi b{display:block;font-size:1.9rem;color:var(--pl-gold);font-family:Georgia,serif}
+.kpi small{color:var(--pl-muted)}
+.livro .capa{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;margin-bottom:.5rem;border:2px solid var(--pl-line);background:#f1e8fd}
+.rank{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px dashed var(--pl-line)}
+.rank .pos{width:32px;height:32px;border-radius:50%;background:#ece1fa;color:#5b3f8c;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.rank .nome{flex:1}
+.op{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.75rem 1rem;border-radius:14px;
+ background:#faf6ff;border:2px solid var(--pl-line);font-size:.95rem;color:var(--pl-text)}
+.op:hover{border-color:var(--pl-gold)}
+.secreto{border-radius:16px;border:2px dashed var(--pl-gold);background:radial-gradient(circle,#4b2f73,#1d1230);
+ color:var(--pl-gold);padding:1.2rem;text-align:center;font-size:2.4rem}
+.secreto small{display:block;font-size:.78rem;color:var(--pl-muted);margin-top:.4rem}
+.brasao{aspect-ratio:3/4;border-radius:14px;border:2px solid var(--pl-line);background-color:#f1e8fd;
+ background-size:cover;background-position:center;margin:0 auto .5rem;max-width:190px;width:100%}
+.brasao-emoji{display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.brasao-grande{max-width:240px}
+.arte-secreta{aspect-ratio:3/4;border-radius:16px;border:2px solid var(--pl-line);background-color:#f1e8fd;
+ background-repeat:no-repeat;max-width:260px;margin:0 auto}
+.sprite{background-color:#f1e8fd;background-repeat:no-repeat;aspect-ratio:1;border-radius:14px;border:2px solid var(--pl-line);
+ display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden}
+.sprite.travado{filter:grayscale(1) brightness(.55)}
+.capa-img{width:100%;height:180px;object-fit:cover;border-radius:12px;border:2px solid var(--pl-line);display:block}
+.resenha{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px dashed var(--pl-line)}
+.resenha:last-child{border-bottom:none}
+.resenha .capa-mini{width:74px;height:106px;flex-shrink:0;border-radius:10px;border:2px solid var(--pl-line);
+ background:#f1e8fd;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:1.8rem}
+.resenha .capa-mini img{width:100%;height:100%;object-fit:cover}
+.resenha .corpo{flex:1;min-width:0}
+.estrela{background:none;font-size:1.5rem;padding:.1rem .15rem;line-height:1;color:#cbb6e6}
+.estrela.on{color:#e0a41c}
+.nota{color:#c98a12;font-weight:800}
+.etapa{display:flex;gap:.7rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--pl-line)}
+.etapa .sprite{width:64px;flex-shrink:0;font-size:1.4rem}
+.status{font-size:.82rem;color:var(--pl-muted);margin:.4rem 0}
+.vazio{text-align:center;color:var(--pl-muted);padding:1rem;border:1px dashed var(--pl-line);border-radius:14px}
+.linhafina{font-size:.85rem;color:var(--pl-muted)}
+.aviso{border-left:4px solid var(--pl-gold);background:#f7f1fd;padding:.8rem 1rem;border-radius:12px;font-size:.87rem;color:var(--pl-muted);margin-bottom:1rem}
+.pg table{width:100%;border-collapse:collapse;font-size:.88rem}
+.pg td,.pg th{padding:.45rem;border-bottom:1px solid var(--pl-line);text-align:left}
+.linhabtns{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+nav.menu{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:rgba(255,255,255,.97);
+ border-top:2px solid var(--pl-line);padding:.35rem 0;z-index:7;box-shadow:0 -4px 14px rgba(123,94,167,.12)}
+nav.menu button{background:none;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:.66rem;
+ color:var(--pl-muted);padding:.25rem .35rem;border-radius:12px}
+nav.menu button span{font-size:1.25rem}
+nav.menu button.on{background:#ece1fa;color:#5b3f8c}
+@media(min-width:820px){
+ .pg{padding:1.4rem 1.4rem 3rem}
+ nav.menu{position:sticky;top:0;bottom:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:.3rem;
+  padding:.5rem .8rem;border-top:none;border-bottom:2px solid var(--pl-gold);border-radius:0;margin-bottom:1rem}
+ .cols2{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<header class="topbar" id="topo">
+  <div class="marca" id="topoMarca">🌙 Portal Literário</div>
+  <div class="xpchip">✨ <span id="xpTopo">0</span> XP</div>
+</header>
+
+<div class="pg">
+
+<nav class="menu" id="menu" aria-label="Navegação">
+  <button data-t="inicio" onclick="ir('inicio')"><span>🏰</span>Início</button>
+  <button data-t="biblioteca" onclick="ir('biblioteca')"><span>📚</span>Biblioteca</button>
+  <button data-t="ranking" onclick="ir('ranking')"><span>🏆</span>Ranking</button>
+  <button data-t="desafios" onclick="ir('desafios')"><span>🗝️</span>Desafios</button>
+  <button data-t="guardiao" onclick="ir('guardiao')"><span>🐾</span>Guardião</button>
+  <button data-t="registrar" onclick="ir('registrar')"><span>📖</span>Registrar</button>
+  <button data-t="perfil" onclick="ir('perfil')"><span>🌸</span>Perfil</button>
+  <button data-t="editar" onclick="abrirPainel()"><span>🛠️</span>Painel</button>
+</nav>
+
+<section class="tela ativa" id="inicio">
+  <div class="faixa">
+    <h2 id="saudacao">Olá 🌙</h2>
+    <p id="iniSub"></p>
+    <p id="iniMes" style="margin-top:.5rem"></p>
+  </div>
+  <div class="grade" id="atalhos"></div>
+  <div class="cartao"><h3>Progresso do guardião</h3><div id="miniGuardiao"></div></div>
+  <div class="cartao">
+    <h3>📖 Registrar leitura</h3>
+    <p class="linhafina">Quem leu conta o que achou do livro: capa, nota em estrelas, mês e ano, e uma resenha curtinha. O XP entra ao publicar: <b>+50 XP</b>.</p>
+    <div class="linhabtns"><button class="bt" onclick="ir('registrar')">📖 Registrar leitura</button></div>
+  </div>
+  <div class="cartao"><h3>📅 Próximo encontro</h3><p id="iniEncontro"></p></div>
+</section>
+
+<section class="tela" id="biblioteca">
+  <h1>Biblioteca</h1>
+  <p class="linhafina">Toque numa categoria ou busque pelo título.</p>
+  <input id="buscaLivro" placeholder="Buscar título ou autora…" oninput="livrosRender()">
+  <div id="filtros" style="margin-bottom:.6rem"></div>    <div class="grade" id="listaLivros"></div>
+</section>
+
+<section class="tela" id="registrar">
+  <h1>📖 Registrar leitura</h1>
+  <div class="cartao">
+    <label class="campo">Seu nome<select id="rNome"></select></label>
+    <label class="campo">Livro<input id="rTitulo" placeholder="Título do livro"></label>
+    <label class="campo">Autora<input id="rAutora" placeholder="Quem escreveu"></label>
+    <label class="campo">Capa do livro<input id="rCapa" type="file" accept="image/*" onchange="fotoCapa(this)">
+      <span class="linhafina">Escolha a imagem no seu aparelho — ela é gravada junto com a resenha.</span></label>
+    <label class="campo">Ou use um endereço de imagem<input id="rCapaUrl" placeholder="https://… ou img/capa.jpg"></label>
+    <label class="campo">Nota em estrelas</label>
+    <div class="linhabtns" id="rEstrelas" style="margin-bottom:.6rem"></div>
+    <label class="campo">Categoria</label>
+    <div class="linhabtns" id="rCats" style="margin-bottom:.6rem"></div>
+    <div class="cols2">
+      <label class="campo">Mês em que leu<select id="rMes"></select></label>
+      <label class="campo">Ano<input id="rAno" type="number" min="1900" max="2100" step="1"></label>
+    </div>
+    <label class="campo">Resenha curtinha (até 600 letras)<textarea id="rTexto" rows="4" maxlength="600" placeholder="O que você achou do livro?"></textarea></label>
+    <div class="linhabtns" style="margin-top:.8rem">
+      <button class="bt" onclick="salvarResenha()">Publicar leitura</button>
+      <button class="bt sec" onclick="ir('inicio')">Cancelar</button>
+    </div>
+    <p class="status">Publicar também coloca o livro na Biblioteca com o status Lido, com a sua capa e nota.</p>
+  </div>
+  <div class="cartao">
+    <h3>📚 Leituras do clube</h3>
+    <p class="linhafina">Mais recentes primeiro.</p>
+    <div id="listaResenhas"></div>
+  </div>
+</section>
+
+<section class="tela" id="ranking">
+  <h1>Ranking</h1>
+  <p class="linhafina">Pontuação somada por casa. Edite as integrantes e o XP no Painel.</p>
+  <div class="grade" id="casas"></div>
+  <div class="cartao" id="listaRank"></div>
+  <div class="cartao">
+    <h3>👥 Perfis das integrantes</h3>
+    <p class="linhafina">Veja os livros e as evoluções de cada uma. O XP de cada integrante é a soma das leituras e desafios marcados no perfil dela — complete os 100% de um desafio para ele contar.</p>
+    <div id="abasIntegrantes" style="margin-bottom:.6rem"></div>
+    <div id="perfilVer"></div>
+  </div>
+</section>
+
+<section class="tela" id="desafios">
+  <h1>Central de Desafios</h1>
+  <div id="listaDesafios"></div>
+</section>
+
+<section class="tela" id="guardiao">
+  <h1>Meu Guardião</h1>
+  <div id="areaGuardiao"></div>
+  <h2 style="margin:1.2rem 0 .6rem">Os Guardiões do Portal</h2>
+  <div class="grade" id="todosGuardioes"></div>
+</section>
+
+<section class="tela" id="teste">
+  <div class="cartao" style="max-width:560px;margin:auto">
+    <h2>🔮 Teste do Guardião</h2>
+    <p id="qNum" class="linhafina"></p>
+    <div class="barra"><div id="qBarra" style="width:0"></div></div>
+    <h3 id="qTexto" style="margin:.8rem 0"></h3>
+    <div id="qOps"></div>
+  </div>
+</section>
+
+<section class="tela" id="perfil">
+  <h1>Perfil</h1>
+  <div class="cartao" style="text-align:center">
+    <div id="perfilEmoji" style="font-size:3.6rem"></div>
+    <h2 id="perfilNome"></h2>
+    <p id="perfilCasa" class="linhafina"></p>
+    <p id="perfilGuardiaoTxt" class="linhafina"></p>
+    <p id="perfilAba" class="linhafina"></p>
+  </div>
+  <div class="cols2">
+    <div class="cartao kpi"><b id="perfilXp">0</b><small>XP total</small></div>
+    <div class="cartao kpi"><b id="perfilPos">—</b><small>no ranking do clube</small></div>
+  </div>
+  <div class="cartao">
+    <h3>Editar meu perfil</h3>
+    <label class="campo">Meu nome no clube<input id="edNome"></label>
+    <label class="campo">Meu XP<input id="edXp" type="number" min="0" step="10"></label>
+    <label class="campo">Meu guardião<select id="edGuardiao"></select></label>
+    <label class="campo">Perguntas do teste já respondidas (o XP sai daqui; deixe 0 para refazer)<input id="edRespondidas" type="number" min="0" step="1"></label>
+    <div class="linhabtns">
+      <button class="bt" onclick="salvarPerfil(false)">Salvar meu perfil</button>
+      <button class="bt sec" onclick="iniciarTeste()">🔮 Refazer o teste</button>
+    </div>
+    <p class="status">Salvar grava também o seu XP no Ranking, se o seu nome estiver na lista de integrantes.</p>
+  </div>
+  <button class="bt sec" onclick="restaurarTudo()">↩️ Restaurar conteúdo original</button>
+</section>
+
+<section class="tela" id="editar">
+  <div id="travaPainel" class="cartao" style="max-width:460px;margin:2rem auto">
+    <h1>🔐 Área das fundadoras</h1>
+    <p class="linhafina">O painel de edição é só para o grupo que cuida do clube. Digite a senha para entrar.</p>
+    <label class="campo">Senha<input id="senhaPainel" type="password" placeholder="Senha"></label>
+    <div class="linhabtns">
+      <button class="bt" onclick="entrarPainel()">Entrar</button>
+      <button class="bt sec" onclick="ir('inicio')">Voltar ao app</button>
+    </div>
+    <p class="status" id="stTrava"></p>
+    <p class="linhafina">Senha inicial: <b>portal2026</b> — troque assim que entrar, no cartão “Senha do painel”.</p>
+  </div>
+  <div id="corpoPainel" style="display:none">
+  <h1>🛠️ Painel de edição</h1>
+  <div class="aviso">
+    <b>Como publicar:</b> edite aqui, toque em <b>Salvar</b> e depois em <b>Exportar index.htm</b>. Esse arquivo baixado já sai
+    com todas as suas alterações gravadas — troque-o no seu hospedeiro (Netlify Drop, Hostinger, GitHub Pages, Vercel…) e o site
+    atualiza, sem mexer em código.
+    <br><br>
+    Enquanto você edita aqui, as mudanças ficam guardadas na memória deste navegador e voltam quando reabrir a página no mesmo
+    aparelho. O arquivo exportado é a cópia definitiva, que funciona para qualquer visitante.
+  </div>
+  <p class="status" id="stEdit" role="status">Nenhuma alteração salva nesta sessão.</p>
+
+  <div class="cartao">
+    <h3>🌙 Textos da tela inicial</h3>
+    <label class="campo">Título de boas-vindas (o “Olá” e a saudação por horário entram automaticamente)<input id="cSaudacao"></label>
+    <label class="campo">Frase abaixo do título<input id="cSub"></label>
+    <label class="campo">Leitura do mês<input id="cMes"></label>
+    <label class="campo">Próximo encontro<input id="cEncontro"></label>
+    <button class="bt" onclick="salvarTextos()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🏰 Atalhos da tela inicial</h3>
+    <p class="linhafina">Um por linha, no formato <b>Emoji | Título | tela</b>. Telas válidas: biblioteca, ranking, desafios, guardiao, perfil, editar.</p>
+    <textarea id="cAtalhos" rows="7"></textarea>
+    <button class="bt" onclick="salvarAtalhos()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>📚 Biblioteca <span class="taginha" id="nLivros"></span></h3>
+    <p class="linhafina">Cada linha: <b>Título | Autora | Categoria | Emoji | Status</b>. Categorias novas criam filtros na Biblioteca. Em Status use <b>Lido</b> para o livro contar no perfil de quem leu ou já leu.</p>
+    <textarea id="cLivros" rows="10"></textarea>
+    <button class="bt" onclick="salvarLivros()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🗝️ Desafios</h3>
+    <p class="linhafina">Cada linha: <b>Emoji | Título | Descrição | XP | % concluído</b>. Em 100% aparece o botão de resgatar.</p>
+    <textarea id="cDesafios" rows="8"></textarea>
+    <button class="bt" onclick="salvarDesafios()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🏆 Integrantes do clube</h3>
+    <p class="linhafina">Cada linha: <b>Nome | Casa | XP</b>. Casas: raposa, lobo, gato, coruja. Elas aparecem no Ranking e no teste de casa.</p>
+    <textarea id="cMembros" rows="9"></textarea>
+    <button class="bt" onclick="salvarMembros()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🔮 Perguntas do teste</h3>
+    <p class="linhafina">Cada linha: <b>Pergunta | Opção=raposa | Opção=lobo | Opção=gato | Opção=coruja</b>. Use 2 a 4 opções por pergunta; a casa que somar mais pontos ganha.</p>
+    <textarea id="cPerguntas" rows="12"></textarea>
+    <button class="bt" onclick="salvarPerguntas()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🐾 Guardiões e fases</h3>
+    <p class="linhafina">Cada linha: <b>Chave | Nome | Casa | Emoji | Descrição</b>. As chaves raposa, lobo, gato e coruja são fixas; renomeie nome, casa, emoji e descrição à vontade. Mantenha as 4 linhas.</p>
+    <textarea id="cGuardioes" rows="6"></textarea>
+    <p class="linhafina">Fases, uma por linha: <b>Nome (XP)</b>, em ordem crescente.</p>
+    <textarea id="cFases" rows="5"></textarea>
+    <button class="bt" onclick="salvarGuardioes()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>🖼️ Logo do portal</h3>
+    <p class="linhafina">Endereço da imagem, como <b>img/logo.jpeg</b> (o arquivo precisa existir no seu hospedeiro). Vazio = símbolo 🌙.</p>
+    <label class="campo">Endereço da imagem<input id="cLogo" placeholder="img/logo.jpeg"></label>
+    <button class="bt" onclick="salvarLogo()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>👑 Minha conta de fundadora</h3>
+    <label class="campo">Meu nome<input id="cFundNome"></label>
+    <label class="campo">Meu XP<input id="cFundXp" type="number" min="0" step="10"></label>
+    <button class="bt" onclick="salvarFundadora()">Salvar</button>
+  </div>
+
+  <div class="cartao">
+    <h3>💾 Backup e publicação</h3>
+    <p class="linhafina">Exporte o <b>index.htm</b> para publicar. Salve também os dados em .json para levar para outro aparelho e restaurar com o mesmo arquivo.</p>
+    <div class="linhabtns">
+      <button class="bt" onclick="exportar()">⬇️ Exportar index.htm</button>
+      <button class="bt sec" onclick="baixarJson()">Salvar dados (.json)</button>
+      <button class="bt sec" onclick="document.getElementById('envJson').click()">Restaurar dados</button>
+      <input id="envJson" type="file" accept=".json" style="display:none" onchange="lerJson(this)">
+    </div>
+  </div>
+
+  <div class="cartao">
+    <h3>🔐 Senha do painel</h3>
+    <p class="linhafina">Só quem tem a senha abre esta tela. A troca vale para esta versão publicada quando você exportar o arquivo.</p>
+    <label class="campo">Nova senha<input id="cSenha" placeholder="Digite a nova senha"></label>
+    <button class="bt" onclick="trocarSenha()">Trocar senha</button>
+  </div>
+
+  <button class="bt sec" onclick="restaurarTudo()">↩️ Restaurar conteúdo original</button>
+  </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast" style="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#8d5fd3;color:#fff;padding:.7rem 1.2rem;border-radius:30px;font-weight:800;display:none;z-index:9;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)"></div>
+
+<script>
+/* CONTEUDO:INICIO */
+const PADRAO = {
+  guardioes: [
+    {k:'raposa', nome:'Raposa', casa:'Casa da Poção', emoji:'🦊', desc:'Astuta, curiosa e criativa. Adora tramas com reviravoltas.'},
+    {k:'lobo',   nome:'Lobo',   casa:'Casa da Adaga', emoji:'🐺', desc:'Leal, corajosa e protetora. Vive pelas batalhas épicas.'},
+    {k:'gato',   nome:'Gato Preto', casa:'Casa do Espelho', emoji:'🐈‍⬛', desc:'Misteriosa, intuitiva e intensa. Ama segredos e romances sombrios.'},
+    {k:'coruja', nome:'Coruja', casa:'Casa do Livro', emoji:'🦉', desc:'Sábia, observadora e calma. Devora mundos e mapas.'}
+  ],
+  fases: [
+    {n:'Filhote', xp:0, d:'A integrante acabou de escolher seu companheiro.'},
+    {n:'Jovem', xp:250, d:'Já completou algumas leituras e desafios.'},
+    {n:'Adulto', xp:500, d:'Desenvolveu suas habilidades e conquistou experiência.'},
+    {n:'Guardião Lendário', xp:750, d:'Atingiu o estágio máximo de evolução.'}
+  ],
+  textos: {
+    saudacao:'Olá 💜',
+    sub:'Seu guardião sente falta das suas leituras. Que tal um capítulo hoje?',
+    mes:'📖 Leitura do mês: O Jardim das Estrelas Perdidas',
+    encontro:'Sábado, 20/12 às 19h, na Taverna do Chá ☕',
+    logo:''
+  },
+  atalhos: [
+    {ic:'📚', t:'Biblioteca', ir:'biblioteca'},
+    {ic:'🏆', t:'Ranking', ir:'ranking'},
+    {ic:'🗝️', t:'Desafios', ir:'desafios'},
+    {ic:'🐾', t:'Meu Guardião', ir:'guardiao'},
+    {ic:'🌸', t:'Perfil', ir:'perfil'}
+  ],
+  livros: [
+    {t:'O Jardim das Estrelas Perdidas', a:'Helena Mar', c:'Romance', e:'🌹', s:'Lendo'},
+    {t:'Cartas para o Inverno', a:'Clara Neves', c:'Romance', e:'💌', s:'Lido'},
+    {t:'Um Beijo sob a Lua Lilás', a:'Bia Torres', c:'Romance', e:'🌙', s:'Quero ler'},
+    {t:'O Reino Além do Espelho', a:'M. Albuquerque', c:'Entre Mundos', e:'🪞', s:'Lendo'},
+    {t:'A Fênix de Cinzas Douradas', a:'R. Valente', c:'Entre Mundos', e:'🔥', s:'Quero ler'},
+    {t:'O Dragão da Biblioteca', a:'Íris Monte', c:'Entre Mundos', e:'🐉', s:'Quero ler'}
+  ],
+  desafios: [
+    {t:'Maratona de Inverno', d:'Leia 3 livros até 31/12', xp:300, p:66, e:'❄️'},
+    {t:'Resenha Encantada', d:'Publique uma resenha de 200 palavras', xp:120, p:100, e:'✍️'},
+    {t:'Entre Mundos', d:'Leia um livro de fantasia de outra casa', xp:200, p:30, e:'🌌'},
+    {t:'🔒 Evento Secreto', d:'Desbloqueia algo raro… complete 6 conquistas', xp:500, p:83, e:'🥚'}
+  ],
+  membros: [
+    {n:'Ana Clara', c:'coruja', xp:1240},
+    {n:'Bia Moura', c:'raposa', xp:910},
+    {n:'Carol Dias', c:'gato', xp:780},
+    {n:'Duda Lins', c:'lobo', xp:640},
+    {n:'Elis Prado', c:'raposa', xp:430},
+    {n:'Fê Andrade', c:'coruja', xp:260}
+  ],
+  perguntas: [
+    {q:'Numa biblioteca mágica, você vai direto para…', o:[['A seção oculta de livros de magia','raposa'],['Os livros de batalhas lendárias','lobo'],['O corredor proibido, à meia-noite','gato'],['Os mapas e atlas antigos','coruja']]},
+    {q:'Seu tipo de protagonista favorito é…', o:[['A esperta que engana todo mundo','raposa'],['A guerreira que protege os seus','lobo'],['A misteriosa cheia de segredos','gato'],['A estudiosa que salva o dia','coruja']]},
+    {q:'Num debate do clube, você…', o:[['Traz uma teoria maluca que faz sentido','raposa'],['Defende sua personagem até o fim','lobo'],['Observa e solta um comentário certeiro','gato'],['Cita a página exata e o contexto','coruja']]},
+    {q:'Um objeto encantado para levar:', o:[['Bolsa de Porções','raposa'],['Uma adaga de prata','lobo'],['Um espelho que revela verdades','gato'],['Um grimório de bolso','coruja']]},
+    {q:'Sua hora favorita para ler:', o:[['Fim de tarde, com café','raposa'],['De manhã cedo','lobo'],['Madrugada, à luz de vela','gato'],['A noite toda','coruja']]}
+  ]
+};
+const ABAS_TELA = {
+  inicio:'🏰 Início', biblioteca:'📚 Biblioteca', ranking:'🏆 Ranking', desafios:'🗝️ Desafios',
+  guardiao:'🐾 Guardião', perfil:'🌸 Perfil', editar:'🛠️ Painel'
+};
+/* CONTEUDO:FIM */
+
+const CHAVE='portal-literario-v1', CHAVE_ATIVA='portal-literario-ativa';
+const eu = { nome:'Você', guardiao:'coruja', xp:0, secreto:null, secretoArte:0, respondidas:0 };
+let S = carregarEstado();
+let catAtual = 'Todas';
+
+function textoHTML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clonar(o){return JSON.parse(JSON.stringify(o))}
+function num(v,f){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?f:n}
+function chaveGuar(k){return S.guardioes.find(g=>g.k===k)||S.guardioes[0]}
+function fase(xp){let i=0;S.fases.forEach((x,idx)=>{if(xp>=x.xp)i=idx});return i}
+const FOLHA_EVOLUCAO='img/evolucao.jpeg';
+/* A folha tem 4 colunas x 4 linhas com margens; o fundo é cortado em 4 colunas x 7.94 linhas
+   para que os quadros caiam centrados no recorte. */
+const FOLHA_COLS=4, FOLHA_LINS=7.94;
+function posFolha(linha,col){
+  const px=(col/(FOLHA_COLS-1))*100;
+  const py=(linha/(FOLHA_LINS-1))*100;
+  return 'background-size:'+(FOLHA_COLS*100)+'% '+(FOLHA_LINS*100)+'%;background-position:'+px+'% '+py+'%';
+}
+const FOLHA_SECRETO='img/secretos.jpeg';
+const ARTE_GUARDIAO={
+  raposa:'img/raposa.jpeg',
+  lobo:'img/lobo.jpeg',
+  gato:'img/gato.jpeg',
+  coruja:'img/coruja.jpeg'
+};
+function brasao(k){
+  const img=ARTE_GUARDIAO[k];
+  if(img) return '<div class="brasao" style="background-image:url(\''+img+'\')"></div>';
+  return '<div class="brasao brasao-emoji">'+textoHTML(chaveGuar(k).emoji)+'</div>';
+}
+const TIPOS_SECRETO=[
+  {k:'dragao', nome:'Dragão', linha:0, emoji:'🐉'},
+  {k:'fenix',  nome:'Fênix',  linha:1, emoji:'🔥'}
+];
+function tipoSecreto(s){ return TIPOS_SECRETO[Math.max(0,Math.min(1,Math.round(num(s,0))))] }
+function arteSecretoDe(tipo,vari){ 
+  const t=tipoSecreto(tipo);
+  const col=Math.max(0,Math.min(3,Math.round(num(vari,0))));
+  const px=(col/3)*100, py=(t.linha/3)*100;
+  return 'background-image:url(\''+FOLHA_SECRETO+'\');background-size:400% 400%;background-position:'+px+'% '+py+'%';
+}
+function cartaoSecreto(tipo,vari,travado){
+  const t=tipoSecreto(tipo);
+  const sombra = travado===true ? 'filter:blur(2.5px) brightness(.92);opacity:.85;' : '';
+  return '<div class="arte-secreta" style="'+arteSecretoDe(tipo,vari)+sombra+'" title="'+textoHTML(t.nome)+' · arte '+((num(vari,0))+1)+' de 4"></div>';
+}
+function linhaDeSprite(k){
+  const ks=S.guardioes.map(g=>g.k);
+  const i=ks.indexOf(k);
+  return i>=0 ? i : 0;
+}
+function sprite(k,f,extra){
+  const g=chaveGuar(k);
+  const travado = (extra||'').indexOf('travado')>=0;
+  const linha=Math.max(0,Math.min(3,linhaDeSprite(k)));
+  const col=Math.max(0,Math.min(3,Math.round(num(f,0))));
+  const fundo='background-image:url(\''+FOLHA_EVOLUCAO+'\');'+posFolha(linha,col);
+  const estilo = fundo + (travado ? 'filter:blur(2.5px) brightness(.92);opacity:.85;' : '');
+  return '<div class="sprite '+(extra||'')+'" style="'+estilo+'" title="'+textoHTML(g.nome)+' — '+textoHTML(S.fases[col].n)+'"></div>';
+}
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m; t.style.display='block';
+  clearTimeout(window._tt); window._tt=setTimeout(()=>{t.style.display='none'},2600);
+}
+function carregarEstado(){
+  try{
+    const raw=localStorage.getItem(CHAVE);
+    const base=clonar(PADRAO);
+    if(!raw) return base;
+    const d=JSON.parse(raw);
+    ['guardioes','fases','atalhos','livros','desafios','membros','perguntas'].forEach(k=>{if(Array.isArray(d[k])&&d[k].length)base[k]=d[k]});
+    base.textos=Object.assign(base.textos, d.textos||{});
+    return base;
+  }catch(e){ return clonar(PADRAO) }
+}
+function gravarEstado(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){} }
+function salvo(msg){
+  gravarEstado();
+  document.getElementById('stEdit').textContent='Alterações salvas nesta sessão. Use “Exportar index.htm” para publicar.';
+  toast(msg); render();
+}
+function linhas(id){ return document.getElementById(id).value.split('\n').map(l=>l.trim()).filter(Boolean) }
+
+const SENHA_PADRAO='portal2026';
+function hashSimples(txt){
+  let h=0;
+  const s=String(txt||'');
+  for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i)) % 2147483647 }
+  return 'h'+h;
+}
+function painelAberto(){
+  try{ return sessionStorage.getItem('portal-painel')==='aberto' }catch(e){ return false }
+}
+function marcarAberto(v){
+  try{ if(v) sessionStorage.setItem('portal-painel','aberto'); else sessionStorage.removeItem('portal-painel') }catch(e){}
+}
+function mostrarTela(id){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+  (document.getElementById(id)||document.getElementById('inicio')).classList.add('ativa');
+  document.querySelectorAll('nav.menu button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  window.scrollTo(0,0);
+}
+function abrirPainel(){
+  mostrarTela('editar');
+  const trava=document.getElementById('travaPainel'), corpo=document.getElementById('corpoPainel');
+  if(!trava||!corpo) return;
+  const aberto=painelAberto();
+  trava.style.display = aberto ? 'none' : 'block';
+  corpo.style.display = aberto ? 'block' : 'none';
+  render();
+}
+function entrarPainel(){
+  const campo=document.getElementById('senhaPainel');
+  const tentativa=(campo?campo.value:'');
+  const guardada=S.textos.senha || hashSimples(SENHA_PADRAO);
+  if(hashSimples(tentativa)!==guardada){
+    const st=document.getElementById('stTrava');
+    if(st) st.textContent='Senha incorreta. Tente de novo.';
+    return;
+  }
+  if(campo) campo.value='';
+  marcarAberto(true);
+  toast('Bem-vinda, fundadora 💜');
+  abrirPainel();
+}
+function trocarSenha(){
+  const v=document.getElementById('cSenha').value.trim();
+  if(v.length<4) return toast('Use pelo menos 4 caracteres');
+  if(!painelAberto()) return toast('Entre com a senha antes de trocar');
+  S.textos.senha=hashSimples(v);
+  document.getElementById('cSenha').value='';
+  salvo('Senha trocada 🔐');
+}
+
+function ir(id){
+  if(id==='editar' && !painelAberto()){
+    mostrarTela('editar');
+    abrirPainel(); return;
+  }
+  mostrarTela(id);
+  render();
+}
+
+function blocoProgresso(){
+  const g=chaveGuar(eu.guardiao), f=fase(eu.xp);
+  const base=S.fases[f].xp, prox=S.fases[f+1]?S.fases[f+1].xp:null;
+  const pct = prox ? ((eu.xp-base)/(prox-base))*100 : 100;
+  return '<p><b>'+textoHTML(g.nome)+'</b> · '+textoHTML(S.fases[f].n)+'</p>'+
+    '<div class="barra"><div style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>'+
+    '<p class="linhafina">'+(prox ? eu.xp+'/'+prox+' XP para a próxima fase' : 'Fase máxima alcançada! 🌟')+'</p>';
+}
+
+function souMembro(){ return S.membros.findIndex(m=>m.n===eu.nome) }
+
+function render(){
+  const t=S.textos, h=new Date().getHours();
+  document.getElementById('xpTopo').textContent=eu.xp;
+
+  document.getElementById('topoMarca').innerHTML = t.logo
+    ? '<img src="'+textoHTML(t.logo)+'" alt="Logo">Portal Literário'
+    : '🌙 Portal Literário';
+
+  const parte = h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const extra = (t.saudacao||'').replace(/^Ol[aá]\s*/,'').replace(/💜|🌀|🌙/g,'').trim();
+  document.getElementById('saudacao').textContent = parte+', '+eu.nome+(extra?' '+extra+'':'')+' 💜';
+  document.getElementById('iniSub').textContent = t.sub||'';
+  document.getElementById('iniMes').innerHTML = t.mes
+    ? textoHTML(t.mes).replace('Leitura do mês: ','Leitura do mês: <b>')+'</b>' : '';
+  document.getElementById('iniEncontro').textContent = t.encontro||'';
+
+  document.getElementById('atalhos').innerHTML = S.atalhos.map(a=>
+    '<div class="cartao atalho" onclick="ir(\''+(ABAS_TELA[a.ir]?a.ir:'inicio')+'\')"><div class="ic">'+textoHTML(a.ic)+'</div><h3>'+textoHTML(a.t)+'</h3></div>').join('');
+
+  const f=fase(eu.xp), gg=chaveGuar(eu.guardiao);
+  document.getElementById('miniGuardiao').innerHTML=blocoProgresso();
+
+  const gv=membroAtual(); guardiaoDe=gv?gv.n:null;
+  const garg=chaveGuar(gv?gv.c:eu.guardiao);
+  const gf=fase(gv?xpDe(gv):eu.xp);
+  const btnsGuar=S.membros.map(function(x){
+    return '<button class="bt mini '+(x.n===gv.n?'':'sec')+'" onclick="abrirGuardiao(\''+encodeURIComponent(x.n)+'\')">'+textoHTML(x.n)+'</button>';
+  }).join('');
+  document.getElementById('areaGuardiao').innerHTML =
+    '<div class="cartao">'+
+    '<p class="linhafina" style="margin-bottom:.3rem">Guardião de quem?</p>'+
+    '<div class="linhabtns" style="margin-bottom:.8rem">'+btnsGuar+'</div>'+
+    '<div style="max-width:220px;margin:0 auto .8rem">'+sprite(eu.guardiao,f,'')+'</div>'+
+    '<h2 style="text-align:center">'+textoHTML(gg.nome)+' · '+textoHTML(S.fases[f].n)+'</h2>'+
+    '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(gg.casa)+' · '+textoHTML(gg.desc)+'</p>'+
+    blocoProgresso()+
+    '<h3 style="margin-top:1rem">📖 Registrado no Guardião</h3>'+
+    '<p class="linhafina">Traz a última leitura publicada em 📖 Registrar por '+textoHTML(gv?gv.n:'')+'.</p>'+
+    (function(){
+      const minhas=resenhas().filter(function(r){ return r.nome===(gv?gv.n:'') });
+      if(!minhas.length) return '<p class="vazio">Nenhuma leitura registrada por esta integrante ainda. A tela <b>Registrar leitura</b> preenche esta parte sozinha.</p>';
+      return blocoResenha(minhas[0]);
+    })()+
+    '<h3 style="margin-top:1rem">🌱 Como funciona o crescimento</h3>'+
+    S.fases.map((x,i)=>'<div class="etapa">'+sprite(eu.guardiao,i,i>f?'travado':'')+
+      '<div><b>'+(i+1)+'. '+textoHTML(x.n)+'</b>'+(i>f?' 🔒':'')+'<br><span class="linhafina">'+textoHTML(x.d)+'</span><br>'+
+      '<span class="taginha">'+(i===0?'Início da jornada':x.xp+' XP')+'</span></div></div>').join('')+
+    '<div class="linhabtns" style="margin-top:1rem;justify-content:center">'+
+      '<button class="bt" onclick="ir(\'registrar\')">📖 Registrar leitura</button>'+
+      '<button class="bt sec" onclick="ganhar(10)">💜 Fazer carinho +10 XP</button>'+
+      '<button class="bt sec" onclick="iniciarTeste()">🔮 Refazer teste</button>'+
+    '</div>'+
+    '<p class="linhafina" style="text-align:center;margin-top:.4rem">O XP entra quando a resenha é publicada na tela <b>Registrar leitura</b>: <b>+50 XP</b> por livro lido.</p></div>';
+
+  const secretoOk = fase(eu.xp)>=2;
+  const travadoTxt = '<div class="secreto">🔒<small>Guardião Secreto<br>Libera quando o seu guardião principal virar <b>Adulto</b>.'+blocoQuantoFalta()+'</small></div>';
+  const liberadoTxt = '<div class="secreto">?<small>Guardião Secreto<br>Seu guardião principal chegou a Adulto — a surpresa está liberada!</small></div>';
+  document.getElementById('todosGuardioes').innerHTML =
+    S.guardioes.map(x=>'<div class="cartao">'+brasao(x.k)+
+      '<h3 style="text-align:center">'+textoHTML(x.nome)+'</h3><div style="text-align:center"><span class="taginha">'+textoHTML(x.casa)+'</span></div></div>').join('')+
+    '<div class="cartao">'+(eu.secreto!==null && eu.secreto!==undefined
+      ? cartaoSecreto(eu.secreto,eu.secretoArte,false)+
+        '<h3 style="margin-top:.6rem">'+textoHTML(tipoSecreto(eu.secreto).nome)+' '+tipoSecreto(eu.secreto).emoji+'</h3>'+
+        '<p class="linhafina">Guardião Secreto revelado — sem evolução, é o seu companheiro surpresa.</p>'
+      : (secretoOk
+        ? liberadoTxt+'<button class="bt" style="width:100%;margin-top:.6rem" onclick="revelar()">✨ Revelar</button>'
+        : travadoTxt+'<p class="vazio" style="margin-top:.6rem">Continue lendo: cada leitura registrada aproxima a surpresa.</p>'))+'</div>';
+
+  const ordenados = S.membros.slice().sort((a,b)=>xpDe(b)-xpDe(a));
+  document.getElementById('casas').innerHTML = S.guardioes.map(x=>{
+    const tot=S.membros.filter(m=>m.c===x.k).reduce((s,m)=>s+xpDe(m),0);
+    return '<div class="cartao kpi"><div style="max-width:90px;margin:0 auto">'+brasao(x.k)+'</div><b>'+tot+'</b><small>'+textoHTML(x.nome)+'</small></div>';
+  }).join('');
+
+  document.getElementById('listaRank').innerHTML = '<h3>Leitoras do mês</h3>' + (ordenados.length
+    ? ordenados.map((m,i)=>'<div class="rank"><div class="pos">'+(i+1)+'</div><div class="nome">'+textoHTML(m.n)+'</div><b class="taginha">'+xpDe(m)+' XP</b></div>').join('')
+    : '<p class="vazio">Ainda não há integrantes. Adicione no Painel de edição.</p>');
+
+  document.getElementById('listaDesafios').innerHTML = S.desafios.length ? S.desafios.map(d=>
+    '<div class="cartao"><h3>'+textoHTML(d.e)+' '+textoHTML(d.t)+' <span class="taginha">+'+num(d.xp,0)+' XP</span></h3>'+
+    '<p class="linhafina">'+textoHTML(d.d)+'</p><div class="barra"><div style="width:'+Math.max(0,Math.min(100,num(d.p,0)))+'%"></div></div>'+
+    '<small class="linhafina">'+num(d.p,0)+'% concluído</small>'+
+    (num(d.p,0)>=100?'<br><button class="bt" style="margin-top:.5rem" onclick="ganhar('+num(d.xp,0)+')">🎁 Resgatar recompensa</button>':'')+'</div>').join('')
+    : '<p class="vazio">Nenhum desafio ativo. Crie no Painel de edição.</p>';
+
+  document.getElementById('perfilEmoji').innerHTML = '<div style="max-width:160px;margin:0 auto">'+brasao(eu.guardiao)+'</div>';
+  renderVer();
+  document.getElementById('perfilNome').textContent = eu.nome;
+  document.getElementById('perfilAba').textContent = '· veja também as integrantes em 👥 no Ranking';
+  document.getElementById('perfilCasa').textContent = gg.nome+' · '+gg.casa+' · '+S.fases[f].n;
+  const im = souMembro();
+  if(im>=0) eu.xp=xpDe(S.membros[im]);
+  document.getElementById('perfilXp').textContent = eu.xp;
+  document.getElementById('perfilPos').textContent = im>=0 ? (ordenados.findIndex(m=>m.n===eu.nome)+1)+'º' : '—';
+  document.getElementById('perfilGuardiaoTxt').textContent = im<0
+    ? 'Seu nome ainda não está na lista de integrantes do clube.'
+    : 'Casa no clube: '+chaveGuar(S.membros[im].c).nome;
+
+  livrosRender(); renderResenhas(); preencherCampos();
+}
+
+let verMembro = null;
+let guardiaoDe = null;
+function membroAtual(){
+  const base = guardiaoDe || verMembro;
+  const i=S.membros.findIndex(m=>m.n===base);
+  if(i>=0) return S.membros[i];
+  return S.membros.length ? S.membros[0] : null;
+}
+function abrirGuardiao(n){ guardiaoDe=n; render(); }
+function lidosDoMembro(){ return S.livros.filter(l=>l.s==='Lido') }
+function xpDe(m){
+  if(!m) return 0;
+  if(m.n===eu.nome && eu.respondidas>0) return num(m.xp,0)+eu.respondidas*10;
+  const resgatados=S.desafios.filter(d=>num(d.p,0)>=100).reduce((s,d)=>s+num(d.xp,0),0);
+  return Math.max(num(m.xp,0), lidosDoMembro().length*50+resgatados);
+}
+function abrirPerfil(n){ verMembro=n; render(); }
+function ajustarXp(d){
+  const m=membroAtual(); if(!m) return;
+  m.xp=Math.max(0,num(m.xp,0)+d);
+  if(m.n===eu.nome) eu.xp=m.xp;
+  gravarEstado(); toast('XP de '+m.n+' agora é '+m.xp+' ✨'); render();
+}
+function renderVer(){
+  const el=document.getElementById('abasIntegrantes');
+  const elv=document.getElementById('perfilVer');
+  if(!el||!elv) return;
+  if(!S.membros.length){
+    el.innerHTML='';
+    elv.innerHTML='<p class="vazio">Ainda não há integrantes. Adicione no Painel de edição.</p>';
+    return;
+  }
+  const m=membroAtual();
+  verMembro=m.n;
+  el.innerHTML=S.membros.map(x=>'<button class="bt mini '+(x.n===m.n?'':'sec')+'" onclick="abrirPerfil(decodeURIComponent(\''+encodeURIComponent(x.n)+'\'))">👤 '+textoHTML(x.n)+'</button>').join('');
+  const casa=chaveGuar(m.c), f=fase(xpDe(m));
+  elv.innerHTML =
+    '<h3 style="margin-top:.8rem">'+textoHTML(casa.emoji)+' '+textoHTML(m.n)+'</h3>'+
+    '<p class="linhafina">'+textoHTML(casa.nome)+' · '+textoHTML(casa.casa)+' · '+textoHTML(S.fases[f].n)+'</p>'+
+    '<div class="cols2" style="margin:.8rem 0">'+
+      '<div class="cartao kpi" style="margin:0"><b>'+xpDe(m)+'</b><small>XP</small></div>'+
+      '<div class="cartao kpi" style="margin:0"><b>'+textoHTML(S.fases[f].n)+'</b><small>evolução</small></div>'+
+    '</div>'+
+    '<div class="linhabtns" style="margin-bottom:1rem">'+
+      '<button class="bt sec" onclick="ajustarXp(50)">+50 XP</button>'+
+      '<button class="bt sec" onclick="ajustarXp(10)">+10 XP</button>'+
+      '<button class="bt sec" onclick="ajustarXp(-50)">−50 XP</button>'+
+    '</div>'+
+    '<h4>📖 Livros lidos</h4>'+
+    (lidosDoMembro().length
+      ? lidosDoMembro().map(l=>'<div class="rank"><div class="nome"><b>'+textoHTML(l.t)+'</b><br><span class="linhafina">'+textoHTML(l.a)+'</span> <span class="nota">'+estrelas(num(l.n,0))+'</span></div><span class="taginha">'+textoHTML(l.s)+'</span></div>').join('')
+      : '<p class="vazio">Nenhum livro marcado como <b>Lido</b> ainda. Registre uma leitura para ele aparecer aqui, para todas as integrantes verem.</p>')+
+    '<h4 style="margin-top:1rem">✍️ Resenhas do clube</h4>'+
+    (resenhas().length
+      ? resenhas().map(r=>blocoResenha(r)).join('')
+      : '<p class="vazio">Nenhuma resenha publicada ainda. A primeira leitura registrada aparece aqui.</p>');
+}
+function categorias(){ return Array.from(new Set(S.livros.map(l=>l.c))) }
+function filtrar(c){ catAtual=c; livrosRender() }
+function livrosRender(){
+  const busca=(document.getElementById('buscaLivro').value||'').toLowerCase();
+  const cats=categorias();
+  if(catAtual!=='Todas' && cats.indexOf(catAtual)<0) catAtual='Todas';
+  document.getElementById('filtros').innerHTML =
+    '<button class="bt mini '+(!catAtual||catAtual==='Todas'?'':'sec')+'" onclick="filtrar(\'Todas\')">Todas</button>'+
+    cats.map(c=>'<button class="bt mini '+(catAtual===c?'':'sec')+'" onclick="filtrar(decodeURIComponent(\''+encodeURIComponent(c)+'\'))">'+textoHTML(c)+'</button>').join('');
+  const lista=S.livros.filter(l=>(catAtual==='Todas'||l.c===catAtual) && ((l.t+' '+l.a).toLowerCase().indexOf(busca)>=0));
+  document.getElementById('listaLivros').innerHTML = lista.length ? lista.map(l=>
+    '<div class="cartao livro"><div class="capa">'+textoHTML(l.e)+'</div><h3>'+textoHTML(l.t)+'</h3>'+
+    '<p class="linhafina">'+textoHTML(l.a)+'</p><span class="taginha">'+textoHTML(l.s)+'</span> <span class="taginha">'+textoHTML(l.c)+'</span></div>').join('')
+    : '<p class="vazio">Nenhum livro encontrado. Adicione no Painel de edição.</p>';
+}
+
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let rNota=0;
+let rCapa=null;
+let rCat='Romance';
+function setCat(c){ rCat=c; const el=document.getElementById('rCats'); if(el) el.innerHTML=notaCats() }
+function notaCats(){
+  const cats=categorias();
+  if(cats.indexOf(rCat)<0){ cats.push(rCat) }
+  return cats.map(function(c){
+    return '<button class="bt mini '+(c===rCat?'':'sec')+'" onclick="setCat(\''+encodeURIComponent(c)+'\')">'+textoHTML(c)+'</button>';
+  }).join('');
+}
+function estrelas(n){ n=Math.round(num(n,0)); return n>0 ? '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n) : 'sem nota' }
+function resenhas(){
+  return (S.resenhas||[]).slice().sort((a,b)=> (num(b.ano,0)-num(a.ano,0)) || (num(b.mes,1)-num(a.mes,1)) );
+}
+function nomeMes(n){ return MESES[Math.max(1,Math.min(12,num(n,1)))-1]||'' }
+function imagemResenha(r){
+  if(!r.capa) return '<div class="capa-mini">📕</div>';
+  return '<div class="capa-mini"><img src="'+textoHTML(r.capa)+'" alt=""></div>';
+}
+function blocoResenha(r){
+  const cas=chaveGuar((S.membros.find(m=>m.n===r.nome)||{}).c||'coruja');
+  return '<div class="resenha">'+imagemResenha(r)+'<div class="corpo">'+
+    '<p><b>'+textoHTML(r.titulo)+'</b>'+(r.autora?' <span class="linhafina">· '+textoHTML(r.autora)+'</span>':'')+(r.cat?' <span class="taginha">'+textoHTML(r.cat)+'</span>':'')+'</p>'+
+    '<p class="linhafina">'+textoHTML(cas.emoji)+' '+textoHTML(r.nome)+' · '+textoHTML(nomeMes(r.mes))+' de '+textoHTML(r.ano)+'</p>'+
+    '<p class="nota">'+estrelas(r.nota)+'</p>'+
+    (r.texto?'<p style="margin-top:.4rem">'+textoHTML(r.texto)+'</p>':'')+
+  '</div></div>';
+}
+function renderResenhas(){
+  const el=document.getElementById('listaResenhas');
+  if(!el) return;
+  el.innerHTML = resenhas().length ? resenhas().map(r=>blocoResenha(r)).join('')
+    : '<p class="vazio">Nenhuma leitura registrada ainda. Preencha o formulário acima.</p>';
+  const sel=document.getElementById('rNome');
+  if(sel){
+    const antes=sel.value;
+    sel.innerHTML=(S.membros.map(m=>'<option value="'+textoHTML(m.n)+'">'+textoHTML(m.n)+'</option>').join('')) || '<option value="Você">Você</option>';
+    if(antes) sel.value=antes;
+  }
+  const em=document.getElementById('rEstrelas');
+  if(em && !em.innerHTML) em.innerHTML=notaAtual();
+  const ct=document.getElementById('rCats');
+  if(ct) ct.innerHTML=notaCats();
+  const ms=document.getElementById('rMes');
+  if(ms && !ms.innerHTML) ms.innerHTML=MESES.map((x,i)=>'<option value="'+(i+1)+'">'+x+'</option>').join('');
+  const an=document.getElementById('rAno');
+  if(an && !an.value) an.value=new Date().getFullYear();
+}
+function notaAtual(){
+  let h='';
+  for(let i=1;i<=5;i++) h+='<button class="estrela '+(i<=rNota?'on':'')+'" onclick="setNota('+i+')" aria-label="'+i+' estrelas">'+(i<=rNota?'★':'☆')+'</button>';
+  return h+'<span class="linhafina" style="margin-left:.5rem">'+estrelas(rNota)+'</span>';
+}
+function setNota(n){ rNota=n; document.getElementById('rEstrelas').innerHTML=notaAtual() }
+function fotoCapa(el){
+  const input=el||document.getElementById('rCapa');
+  const f=(input && input.files && input.files[0]) || null;
+  if(!f) return;
+  const leitor=new FileReader();
+  leitor.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');
+      const l=300;
+      c.width=l; c.height=Math.max(1,Math.round(l*img.height/img.width));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      rCapa=c.toDataURL('image/jpeg',0.72);
+      const url=document.getElementById('rCapaUrl');
+      if(url) url.value='capa escolhida do aparelho ✓';
+      toast('Capa carregada 🖼️');
+    };
+    img.src=leitor.result;
+  };
+  leitor.readAsDataURL(f);
+}
+function salvarResenha(){
+  const nome=(document.getElementById('rNome')||{}).value||eu.nome;
+  const titulo=document.getElementById('rTitulo').value.trim();
+  const autora=document.getElementById('rAutora').value.trim();
+  const capa=rCapa || '';
+  const cat=rCat||'Romance';
+  const mes=num(document.getElementById('rMes').value,new Date().getMonth()+1);
+  const ano=num(document.getElementById('rAno').value,new Date().getFullYear());
+  const texto=document.getElementById('rTexto').value.trim();
+  if(!titulo) return toast('Escreva o título do livro');
+  if(!rNota) return toast('Escolha a nota em estrelas');
+  S.resenhas=S.resenhas||[];
+  const igual=S.resenhas.findIndex(r=>r.nome===nome && r.titulo.toLowerCase()===titulo.toLowerCase());
+  const nova={nome:nome, titulo:titulo, autora:autora, capa:capa, cat:cat, nota:rNota, mes:mes, ano:ano, texto:texto};
+  if(igual>=0) S.resenhas[igual]=nova; else S.resenhas.push(nova);
+  const m=S.membros.find(x=>x.n===nome);
+  if(m) m.xp=num(m.xp,0)+50; else S.membros.push({n:nome,c:eu.guardiao,xp:50});
+  if(nome===eu.nome) eu.xp=num(eu.xp,0)+50;
+  const jaTem=S.livros.find(l=>l.t.toLowerCase()===titulo.toLowerCase());
+  if(jaTem){ jaTem.c=cat; jaTem.s='Lido'; if(capa) jaTem.capa=capa; jaTem.n=rNota; if(!jaTem.a||jaTem.a==='—') jaTem.a=autora||jaTem.a; }
+  else S.livros.push({t:titulo, a:autora||'—', c:cat, e:'📖', s:'Lido', capa:capa, n:rNota});
+  gravarEstado();
+  document.getElementById('rTitulo').value=''; document.getElementById('rAutora').value='';
+  document.getElementById('rCapaUrl').value=''; document.getElementById('rTexto').value='';
+  document.getElementById('rCapa').value=''; rNota=0; rCapa=null;
+  document.getElementById('rEstrelas').innerHTML=notaAtual();
+  toast('Leitura publicada! +50 XP 📖');
+  render();
+}
+
+function ganhar(x){
+  const antes=fase(eu.xp); eu.xp+=x;
+  toast(fase(eu.xp)>antes ? '🌟 Seu guardião evoluiu!' : 'Você ganhou '+x+' XP 💜');
+  salvarPerfil(true);
+}
+function revelar(){
+  if(fase(eu.xp)<2) return toast('O Guardião Secreto libera quando o principal virar Adulto 🌱');
+  const tipo=Math.floor(Math.random()*2);
+  eu.secreto=tipo;
+  eu.secretoArte=Math.floor(Math.random()*4);
+  toast('Surpresa! Seu guardião secreto é: '+tipoSecreto(tipo).nome+'! 🎉'); render();
+}
+function blocoQuantoFalta(){
+  const alvo=S.fases[2] ? S.fases[2].xp : 800;
+  return '<br><span class="taginha">'+Math.max(0,alvo-eu.xp)+' XP faltando</span>';
+}
+function sortear(){
+  const m=S.membros.filter(x=>x.n!==eu.nome);
+  if(!m.length) return toast('Ainda não há integrantes no clube');
+  const s=m[Math.floor(Math.random()*m.length)];
+  const p=['🐉 Dragão','🔥 Fênix'][Math.floor(Math.random()*2)];
+  toast(s.n+' tirou o '+p+'!');
+}
+
+let qi=0, pts={};
+function iniciarTeste(){
+  if(!S.perguntas.length) return toast('Cadastre perguntas no Painel de edição');
+  qi=0; pts={}; S.guardioes.forEach(g=>pts[g.k]=0);
+  ir('teste'); pergunta();
+}
+function pergunta(){
+  const p=S.perguntas[qi];
+  document.getElementById('qNum').textContent='Pergunta '+(qi+1)+' de '+S.perguntas.length;
+  document.getElementById('qBarra').style.width=(qi/S.perguntas.length*100)+'%';
+  document.getElementById('qTexto').textContent=p.q;
+  document.getElementById('qOps').innerHTML=p.o.map(o=>'<button class="op" onclick="responder(\''+o[1]+'\')">'+textoHTML(o[0])+'</button>').join('');
+}
+function responder(k){
+  pts[k]=(pts[k]||0)+1; qi++;
+  if(qi<S.perguntas.length) return pergunta();
+  const vencedor=Object.entries(pts).sort((a,b)=>b[1]-a[1])[0][0];
+  eu.guardiao=vencedor;
+  eu.respondidas=S.perguntas.length;
+  toast('Seu guardião é: '+chaveGuar(vencedor).nome+'! 🎉');
+  salvarPerfil(true); ir('guardiao');
+}
+
+function salvarPerfil(silencioso){
+  eu.nome=(document.getElementById('edNome').value||'').trim()||'Você';
+  eu.xp=Math.max(0,num(document.getElementById('edXp').value,0));
+  eu.respondidas=Math.max(0,Math.round(num(document.getElementById('edRespondidas').value,0)));
+  eu.guardiao=document.getElementById('edGuardiao').value||eu.guardiao;
+  const i=souMembro();
+  if(i>=0){ S.membros[i].xp=eu.xp; S.membros[i].c=eu.guardiao; }
+  gravarEstado();
+  if(!silencioso) toast('Perfil salvo 💜');
+  render();
+}
+function preencherCampos(){
+  document.getElementById('edNome').value=eu.nome;
+  document.getElementById('edXp').value=eu.xp;
+  document.getElementById('edRespondidas').value=eu.respondidas||0;
+  document.getElementById('edGuardiao').innerHTML=S.guardioes.map(g=>
+    '<option value="'+textoHTML(g.k)+'"'+(g.k===eu.guardiao?' selected':'')+'>'+textoHTML(g.emoji+' '+g.nome)+'</option>').join('');
+  const foc=document.activeElement;
+  const c=(id)=>{ return document.getElementById(id) };
+  c('cSaudacao').value=S.textos.saudacao; c('cSub').value=S.textos.sub;
+  c('cMes').value=S.textos.mes; c('cEncontro').value=S.textos.encontro;
+  c('cLogo').value=S.textos.logo||'';
+  c('cFundNome').value=eu.nome; c('cFundXp').value=eu.xp;
+  document.getElementById('nLivros').textContent=S.livros.length+' livros';
+  const mapas=[['cLivros',S.livros.map(l=>[l.t,l.a,l.c,l.e,l.s].join(' | ')).join('\n')],
+               ['cAtalhos',S.atalhos.map(a=>[a.ic,a.t,a.ir].join(' | ')).join('\n')],
+               ['cDesafios',S.desafios.map(d=>[d.e,d.t,d.d,d.xp,d.p].join(' | ')).join('\n')],
+               ['cMembros',S.membros.map(m=>[m.n,m.c,m.xp].join(' | ')).join('\n')],
+               ['cPerguntas',S.perguntas.map(p=>[p.q].concat(p.o.map(o=>o[0]+'='+o[1])).join(' | ')).join('\n')],
+               ['cGuardioes',S.guardioes.map(g=>[g.k,g.nome,g.casa,g.emoji,g.desc].join(' | ')).join('\n')],
+               ['cFases',S.fases.map(f=>f.n+' ('+f.xp+')').join('\n')]];
+  mapas.forEach(par=>{ const el=document.getElementById(par[0]); if(el!==foc) el.value=par[1] });
+}
+
+function salvarTextos(){
+  S.textos.saudacao=document.getElementById('cSaudacao').value;
+  S.textos.sub=document.getElementById('cSub').value;
+  S.textos.mes=document.getElementById('cMes').value;
+  S.textos.encontro=document.getElementById('cEncontro').value;
+  salvo('Textos da tela inicial salvos ✨');
+}
+function salvarLogo(){ S.textos.logo=document.getElementById('cLogo').value.trim(); salvo('Logo atualizada 🖼️') }
+function salvarAtalhos(){
+  const a=linhas('cAtalhos').map(l=>{const p=l.split('|').map(x=>x.trim());return {ic:p[0]||'✨',t:p[1]||'Tela',ir:p[2]||'inicio'}});
+  if(!a.length) return toast('Escreva pelo menos um atalho');
+  S.atalhos=a; salvo('Atalhos atualizados 🏰');
+}
+function salvarLivros(){
+  const l=linhas('cLivros').map(x=>{const p=x.split('|').map(v=>v.trim());return {t:p[0]||'',a:p[1]||'',c:p[2]||'Romance',e:p[3]||'📖',s:p[4]||'Quero ler'}});
+  if(!l.length) return toast('A lista ficaria vazia — escreva ao menos um livro');
+  S.livros=l; catAtual='Todas'; salvo('Biblioteca atualizada 📚');
+}
+function salvarDesafios(){
+  S.desafios=linhas('cDesafios').map(x=>{const p=x.split('|').map(v=>v.trim());
+    return {e:p[0]||'🗝️',t:p[1]||'Desafio',d:p[2]||'',xp:num(p[3],0),p:Math.max(0,Math.min(100,num(p[4],0)))}});
+  salvo('Desafios atualizados 🗝️');
+}
+function salvarMembros(){
+  S.membros=linhas('cMembros').map(x=>{const p=x.split('|').map(v=>v.trim());
+    return {n:p[0]||'Leitora',c:S.guardioes.some(g=>g.k===p[1])?p[1]:'coruja',xp:Math.max(0,num(p[2],0))}});
+  salvo('Integrantes atualizadas 🏆');
+}
+function salvarPerguntas(){
+  const q=[];
+  linhas('cPerguntas').forEach(x=>{
+    const p=x.split('|').map(v=>v.trim());
+    const o=p.slice(1).map(op=>{const par=op.split('=');return [par[0].trim(),(par[1]||'coruja').trim()]})
+      .filter(op=>op[0] && S.guardioes.some(g=>g.k===op[1]));
+    if(p[0] && o.length) q.push({q:p[0],o:o});
+  });
+  if(!q.length) return toast('Nenhuma pergunta válida encontrada');
+  S.perguntas=q; salvo('Teste do Guardião atualizado 🔮');
+}
+function salvarGuardioes(){
+  const g=linhas('cGuardioes').map((x,i)=>{const p=x.split('|').map(v=>v.trim());
+    return {k:S.guardioes[i].k, nome:p[1]||p[0]||'Guardião', casa:p[2]||'Casa', emoji:p[3]||'🐾', desc:p[4]||''}});
+  if(g.length!==S.guardioes.length) return toast('Mantenha as '+S.guardioes.length+' linhas dos guardiões');
+  const f=linhas('cFases').map((x,i)=>{const m=x.match(/^(.*?)\s*\((\d+)\)\s*$/);
+    return {n:(m?m[1]:x).trim()||S.fases[i].n, xp:m?parseInt(m[2],10):S.fases[i].xp, d:S.fases[i].d}});
+  if(f.length<2) return toast('Cadastre pelo menos duas fases');
+  S.guardioes=g; S.fases=f; salvo('Guardiões e fases atualizados 🐾');
+}
+function salvarFundadora(){
+  eu.nome=(document.getElementById('cFundNome').value||'').trim()||eu.nome;
+  eu.xp=Math.max(0,num(document.getElementById('cFundXp').value,0));
+  const i=souMembro();
+  if(i>=0) S.membros[i].xp=eu.xp; else S.membros.push({n:eu.nome,c:eu.guardiao,xp:eu.xp});
+  salvo('Conta de fundadora salva 👑');
+}
+
+function baixar(nome,conteudo,tipo){
+  const b=new Blob([conteudo],{type:tipo});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download=nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function baixarJson(){ baixar('portal-literario-dados.json', JSON.stringify(S,null,2), 'application/json'); toast('Dados salvos em .json 💾') }
+function lerJson(el){
+  const f=el.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const d=JSON.parse(r.result);
+      ['guardioes','fases','atalhos','livros','desafios','membros','perguntas'].forEach(k=>{if(Array.isArray(d[k])&&d[k].length)S[k]=d[k]});
+      S.textos=Object.assign(S.textos, d.textos||{});
+      salvo('Dados restaurados do arquivo 💾');
+    }catch(e){ toast('Arquivo inválido') } };
+  r.readAsText(f); el.value='';
+}
+function exportar(){
+  const linhasHTML=document.documentElement.outerHTML.split('\n');
+  let ini=-1, fim=-1;
+  linhasHTML.forEach((l,i)=>{ if(l.indexOf('/* CONTEUDO:INICIO')>=0) ini=i; if(l.indexOf('/* CONTEUDO:FIM */')>=0) fim=i });
+  if(ini<0||fim<0) return toast('Não foi possível localizar o conteúdo para exportar');
+  let texto;
+  try{ texto=carregarEstado() }catch(e){ texto=S }
+  const novo=['/* CONTEUDO:INICIO */','const S = '+JSON.stringify(texto)+';','/* CONTEUDO:FIM */'];
+  const html=linhasHTML.slice(0,ini).concat(novo, linhasHTML.slice(fim+1)).join('\n');
+  baixar('index.htm', html, 'text/html');
+  toast('index.htm exportado 🚀');
+  document.getElementById('stEdit').textContent='Arquivo exportado com o seu conteúdo atual. Suba-o no hospedeiro para o site atualizar.';
+}
+function restaurarTudo(){
+  if(!confirm('Voltar todo o conteúdo ao original? Suas edições serão apagadas.')) return;
+  S=clonar(PADRAO); eu={nome:'Você',guardiao:'coruja',xp:0,secreto:null,secretoArte:0,respondidas:0};
+  gravarEstado(); toast('Conteúdo original restaurado ↩️'); render();
+}
+
+render();
+</script>
+
+</body>
+</html>
