@@ -180,6 +180,7 @@ label.campo{display:block;font-size:.82rem;font-weight:800;color:var(--pl-muted)
 <section class="tela" id="registrar">
   <h1>📖 Registrar leitura</h1>
   <div class="cartao">
+    <p class="status" id="rEditInfo" style="display:none"></p>
     <label class="campo">Seu nome<select id="rNome"></select></label>
     <label class="campo">Livro<input id="rTitulo" placeholder="Título do livro"></label>
     <label class="campo">Autora<input id="rAutora" placeholder="Quem escreveu"></label>
@@ -195,7 +196,8 @@ label.campo{display:block;font-size:.82rem;font-weight:800;color:var(--pl-muted)
     </div>
     <label class="campo">Resenha curtinha (até 600 letras)<textarea id="rTexto" rows="4" maxlength="600" placeholder="O que você achou do livro?"></textarea></label>
     <div class="linhabtns" style="margin-top:.8rem">
-      <button class="bt" onclick="salvarResenha()">Publicar leitura</button>
+      <button class="bt" id="btPublicar" onclick="salvarResenha()">Publicar leitura</button>
+      <button class="bt sec" id="btCancelarEdicao" style="display:none" onclick="cancelarEdicao()">Cancelar edição</button>
       <button class="bt sec" onclick="ir('inicio')">Cancelar</button>
     </div>
     <p class="status">Publicar também coloca o livro na Biblioteca como Lido, com capa e nota.</p>
@@ -378,7 +380,7 @@ const NUVEM = !!sb;
 let sessao=null;
 const eu = { nome:'Você', guardiao:'coruja', xp:0, secreto:null, secretoArte:0, respondidas:0 };
 let S = carregarEstado();
-let catAtual='Todas', rNota=0, rCapa=null, rCat='Romance', qi=0, pts={}, verMembro=null, guardiaoDe=null;
+let catAtual='Todas', rNota=0, rCapa=null, rCat='Romance', qi=0, pts={}, verMembro=null, guardiaoDe=null, rEdit=null, rCapaVelha='';
 
 function textoHTML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function clonar(o){return JSON.parse(JSON.stringify(o))}
@@ -547,7 +549,7 @@ function arteFase(k,i){
     const g=chaveGuar(k);
     chave=(g&&nomes.indexOf(g.k)>=0)?g.k:nomes[Math.max(0,Math.min(3,Math.round(num(k,0))))];
   }
-  const f=(ARTES.fases||{})[chave]||[];
+  const f=(ARTES[chave]||[]);
   return f[Math.max(0,Math.min(3,Math.round(num(i,0))))]||f[0]||ARTES.logo;
 }
 function brasao(k,f){
@@ -643,7 +645,7 @@ function render(){
    '<div class="cartao"><p class="linhafina">Guardião de quem?</p><div class="linhabtns" style="margin-bottom:.8rem">'+btns+'</div>'+
    '<div style="max-width:200px;margin:0 auto .8rem">'+sprite(gv?gv.c:eu.guardiao,fase(gv?xpDe(gv):eu.xp),'')+'</div>'+
    '<h2 style="text-align:center">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).nome)+' · '+textoHTML(S.fases[fase(gv?xpDe(gv):eu.xp)].n)+'</h2>'+
-   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(gg.casa)+' · '+textoHTML(gg.desc)+'</p>'+
+   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).casa)+' · '+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).desc)+'</p>'+
    blocoProgresso()+
    '<h3 style="margin-top:1rem">📖 Registrado no Guardião</h3>'+
    (function(){const minhas=resenhas().filter(r=>r.nome===(gv?gv.n:''));
@@ -708,10 +710,6 @@ function renderVer(){
     '<div class="cols2" style="margin:.8rem 0">'+
       '<div class="cartao kpi" style="margin:0"><b>'+xpDe(m)+'</b><small>XP</small></div>'+
       '<div class="cartao kpi" style="margin:0"><b>'+textoHTML(S.fases[f].n)+'</b><small>evolução</small></div></div>'+
-    '<div class="linhabtns" style="margin-bottom:1rem">'+
-      '<button class="bt sec" onclick="ajustarXp(50)">+50 XP</button>'+
-      '<button class="bt sec" onclick="ajustarXp(10)">+10 XP</button>'+
-      '<button class="bt sec" onclick="ajustarXp(-50)">−50 XP</button></div>'+
     '<h4>📖 Livros lidos</h4>'+
     (S.livros.filter(l=>l.s==='Lido').length
       ? S.livros.filter(l=>l.s==='Lido').map(l=>'<div class="rank"><div class="nome"><b>'+textoHTML(l.t)+'</b><br><span class="linhafina">'+textoHTML(l.a)+'</span></div><span class="taginha">Lido</span></div>').join('')
@@ -719,7 +717,6 @@ function renderVer(){
     '<h4 style="margin-top:1rem">✍️ Resenhas do clube</h4>'+
     (resenhas().length?resenhas().map(r=>blocoResenha(r)).join(''):'<p class="vazio">Nenhuma resenha publicada ainda.</p>');
 }
-function ajustarXp(d){const m=membroAtual();if(!m)return;m.xp=Math.max(0,num(m.xp,0)+d);if(m.n===eu.nome)eu.xp=m.xp;gravarEstado();toast('XP de '+m.n+' agora é '+m.xp);render()}
 
 /* --- biblioteca --- */
 function categorias(){return Array.from(new Set(S.livros.map(l=>l.c)))}
@@ -748,10 +745,16 @@ function blocoResenha(r){
   return '<div class="resenha"><div class="capa-mini">'+(r.capa?'<img src="'+textoHTML(r.capa)+'" alt="">':'📕')+'</div><div class="corpo" style="flex:1;min-width:0">'+
    '<p><b>'+textoHTML(r.titulo)+'</b>'+(r.autora?' <span class="linhafina">· '+textoHTML(r.autora)+'</span>':'')+(r.cat?' <span class="taginha">'+textoHTML(r.cat)+'</span>':'')+'</p>'+
    '<p class="linhafina">'+textoHTML(cas.emoji)+' '+textoHTML(r.nome)+' · '+textoHTML(nomeMes(r.mes))+' de '+textoHTML(r.ano)+'</p>'+
-   '<p class="nota">'+estrelas(r.nota)+'</p>'+(r.texto?'<p style="margin-top:.4rem">'+textoHTML(r.texto)+'</p>':'')+'</div></div>';
+   '<p class="nota">'+estrelas(r.nota)+'</p>'+(r.texto?'<p style="margin-top:.4rem">'+textoHTML(r.texto)+'</p>':'')+
+   '<div class="linhabtns" style="margin-top:.5rem"><button class="bt mini sec" onclick="editarResenha(\''+encodeURIComponent(r.nome)+'\',\''+encodeURIComponent(r.titulo)+'\')">✏️ Editar</button></div>'+
+   '</div></div>';
 }
 function renderResenhas(){
   const el=document.getElementById('listaResenhas');
+  if(rEdit&&!(S.resenhas||[]).some(r=>r.nome===rEdit.nome&&r.titulo===rEdit.titulo)){rEdit=null;rCapaVelha='';
+    const bp=document.getElementById('btPublicar');if(bp)bp.textContent='Publicar leitura';
+    const bc=document.getElementById('btCancelarEdicao');if(bc)bc.style.display='none';
+    const info=document.getElementById('rEditInfo');if(info){info.style.display='none';info.textContent=''}}
   el.innerHTML=resenhas().length?resenhas().map(r=>blocoResenha(r)).join(''):'<p class="vazio">Nenhuma leitura registrada ainda.</p>';
   const sel=document.getElementById('rNome');
   if(sel){const antes=sel.value;sel.innerHTML=(S.membros.map(m=>'<option value="'+textoHTML(m.n)+'">'+textoHTML(m.n)+'</option>').join(''))||'<option value="Você">Você</option>';if(antes)sel.value=antes}
@@ -777,6 +780,51 @@ function fotoCapa(el){
     toast('Capa carregada 🖼️')};img.src=leitor.result};
   leitor.readAsDataURL(f);
 }
+/* --- editar leitura já lançada --- */
+function editarResenha(nome,titulo){
+  const n=decodeURIComponent(nome),t=decodeURIComponent(titulo);
+  const r=(S.resenhas||[]).find(x=>x.nome===n&&x.titulo===t);
+  if(!r)return toast('Leitura não encontrada');
+  rEdit={nome:n,titulo:t};
+  const c=id=>document.getElementById(id);
+  if(c('rNome'))c('rNome').value=n;
+  c('rTitulo').value=r.titulo;
+  c('rAutora').value=r.autora||'';
+  c('rCapaUrl').value=r.capa?'já tem uma capa salva ✓':'';
+  rCapa = r.capa||null;
+  rCapaVelha = r.capa||'';
+  rNota = num(r.nota,0);
+  c('rEstrelas').innerHTML=notaAtual();
+  rCat = r.cat||'Romance';
+  c('rCats').innerHTML=notaCats();
+  c('rMes').value=String(num(r.mes,1));
+  c('rAno').value=num(r.ano,new Date().getFullYear());
+  c('rTexto').value=r.texto||'';
+  const info=c('rEditInfo');
+  if(info){info.style.display='block';info.textContent='✏️ Editando a leitura de "'+r.titulo+'" — de '+n+'. Publicar salva as alterações.'}
+  c('btPublicar').textContent='Salvar alterações';
+  c('btCancelarEdicao').style.display='inline-block';
+  ir('registrar');
+  toast('Editando: '+r.titulo);
+}
+function cancelarEdicao(){
+  rEdit=null;rCapaVelha='';rNota=0;rCapa=null;
+  ['rTitulo','rAutora','rCapaUrl','rTexto','rCapa'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  const c=id=>document.getElementById(id);
+  c('rEstrelas').innerHTML=notaAtual();
+  const info=c('rEditInfo');if(info){info.style.display='none';info.textContent=''}
+  c('btPublicar').textContent='Publicar leitura';
+  c('btCancelarEdicao').style.display='none';
+  toast('Edição cancelada');
+}
+function limparFormularioLeitura(){
+  rEdit=null;rCapaVelha='';rNota=0;rCapa=null;
+  ['rTitulo','rAutora','rCapaUrl','rTexto','rCapa'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  const em=document.getElementById('rEstrelas');if(em)em.innerHTML=notaAtual();
+  const info=document.getElementById('rEditInfo');if(info){info.style.display='none';info.textContent=''}
+  const bp=document.getElementById('btPublicar');if(bp)bp.textContent='Publicar leitura';
+  const bc=document.getElementById('btCancelarEdicao');if(bc)bc.style.display='none';
+}
 function salvarResenha(){
   const nome=(document.getElementById('rNome')||{}).value||eu.nome;
   const titulo=document.getElementById('rTitulo').value.trim();
@@ -789,6 +837,26 @@ function salvarResenha(){
   if(!titulo)return toast('Escreva o título do livro');
   if(!rNota)return toast('Escolha a nota em estrelas');
   S.resenhas=S.resenhas||[];
+  const editando=!!rEdit;
+  if(editando){
+    const i=S.resenhas.findIndex(r=>r.nome===rEdit.nome&&r.titulo===rEdit.titulo);
+    if(i<0){rEdit=null;return toast('A leitura original não foi encontrada.')}
+    const antigo=S.resenhas[i];
+    const nova={nome:nome,titulo:titulo,autora:autora,capa:(capa||antigo.capa||rCapaVelha||''),cat:cat,nota:rNota,mes:mes,ano:ano,texto:texto};
+    S.resenhas[i]=nova;
+    const lv=S.livros.find(l=>l.t.toLowerCase()===String(rEdit.titulo).toLowerCase());
+    if(lv){
+      if(lv.t.toLowerCase()!==titulo.toLowerCase()){lv.t=titulo}
+      lv.c=cat;lv.s='Lido';lv.n=rNota;
+      if(capa)lv.capa=capa;
+      if(autora)lv.a=autora;
+    }
+    gravarEstado();
+    subirResenha(nova);
+    limparFormularioLeitura();
+    toast('Leitura atualizada 💜');render();
+    return;
+  }
   const igual=S.resenhas.findIndex(r=>r.nome===nome&&r.titulo.toLowerCase()===titulo.toLowerCase());
   const nova={nome:nome,titulo:titulo,autora:autora,capa:capa,cat:cat,nota:rNota,mes:mes,ano:ano,texto:texto};
   if(igual>=0)S.resenhas[igual]=nova;else S.resenhas.push(nova);
@@ -799,8 +867,7 @@ function salvarResenha(){
   if(ja){ja.c=cat;ja.s='Lido';if(capa)ja.capa=capa;ja.n=rNota;if(!ja.a||ja.a==='—')ja.a=autora||ja.a}
   else S.livros.push({t:titulo,a:autora||'—',c:cat,e:'📖',s:'Lido',capa:capa,n:rNota});
   gravarEstado();
-  ['rTitulo','rAutora','rCapaUrl','rTexto','rCapa'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
-  rNota=0;rCapa=null;document.getElementById('rEstrelas').innerHTML=notaAtual();
+  limparFormularioLeitura();
   subirResenha(nova);subirPerfil();
   toast('Leitura publicada! +50 XP 📖');render();
 }
