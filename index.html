@@ -480,7 +480,7 @@ function carregarNuvem(){
       const uid=(g.data&&g.data.user)?g.data.user.id:null;
       const p=S.membros.find(function(x){return x.id===uid});
       if(p){eu.nome=(p.n==='Fundadora'?'Débora':p.n);eu.guardiao=p.c||eu.guardiao;eu.xp=num(p.xp,0);eu.fundadora=!!p.fundadora;
-        const naL=S.membros.find(function(m){return m.id===p.id});if(naL)naL.c=eu.guardiao;}
+        const naL=S.membros.find(function(m){return m.id===p.id});if(naL)naL.c=eu.guardiao;guardiaoDe=eu.nome;}
       const el=document.getElementById('euLogada');
       if(uid&&el)el.style.display='block';
       render();
@@ -541,8 +541,14 @@ function linhas(id){return document.getElementById(id).value.split('\n').map(l=>
 
 /* --- arte --- */
 function arteFase(k,i){
-  const f=(ARTES.fases||{})[k]||[];
-  return f[i]||ARTES.logo;
+  const nomes=['raposa','lobo','gato','coruja'];
+  let chave=k;
+  if(nomes.indexOf(chave)<0){
+    const g=chaveGuar(k);
+    chave=(g&&nomes.indexOf(g.k)>=0)?g.k:nomes[Math.max(0,Math.min(3,Math.round(num(k,0))))];
+  }
+  const f=(ARTES.fases||{})[chave]||[];
+  return f[Math.max(0,Math.min(3,Math.round(num(i,0))))]||f[0]||ARTES.logo;
 }
 function brasao(k,f){
   const img=ARTES[k];
@@ -637,7 +643,7 @@ function render(){
    '<div class="cartao"><p class="linhafina">Guardião de quem?</p><div class="linhabtns" style="margin-bottom:.8rem">'+btns+'</div>'+
    '<div style="max-width:200px;margin:0 auto .8rem">'+sprite(gv?gv.c:eu.guardiao,fase(gv?xpDe(gv):eu.xp),'')+'</div>'+
    '<h2 style="text-align:center">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).nome)+' · '+textoHTML(S.fases[fase(gv?xpDe(gv):eu.xp)].n)+'</h2>'+
-   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).casa)+' · '+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).desc)+'</p>'+
+   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(gg.casa)+' · '+textoHTML(gg.desc)+'</p>'+
    blocoProgresso()+
    '<h3 style="margin-top:1rem">📖 Registrado no Guardião</h3>'+
    (function(){const minhas=resenhas().filter(r=>r.nome===(gv?gv.n:''));
@@ -825,7 +831,7 @@ function responder(k){
   eu.guardiao=v;eu.respondidas=S.perguntas.length;
   const naLista=S.membros.find(function(m){return m.n===eu.nome});
   if(naLista){naLista.c=v}else{S.membros.push({n:eu.nome,c:v,xp:eu.xp})}
-  gravarEstado();subirPerfil();
+  guardiaoDe=eu.nome; gravarEstado(); if(typeof subirPerfil==='function')subirPerfil();
   toast('Seu guardião agora é: '+chaveGuar(v).nome+'! 🎉');render();ir('guardiao');
 }
 
@@ -838,6 +844,7 @@ function salvarPerfil(silencioso){
   const i=souMembro();
   if(i>=0){S.membros[i].xp=eu.xp;S.membros[i].c=eu.guardiao}
   else{S.membros.push({n:eu.nome,c:eu.guardiao,xp:eu.xp})}
+  guardiaoDe=eu.nome;
   gravarEstado();subirPerfil();if(!silencioso)toast('Perfil salvo 💜');render();
 }
 function preencherCampos(){
