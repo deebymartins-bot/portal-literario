@@ -183,7 +183,7 @@ label.campo{display:block;font-size:.82rem;font-weight:800;color:var(--pl-muted)
     <p class="status" id="rEditInfo" style="display:none"></p>
     <label class="campo">Seu nome<select id="rNome"></select></label>
     <label class="campo">Livro<input id="rTitulo" placeholder="Título do livro"></label>
-    <label class="campo">Autora<input id="rAutora" placeholder="Quem escreveu"></label>
+    <label class="campo">Autor (a)<input id="rAutora" placeholder="Quem escreveu"></label>
     <label class="campo">Capa do livro<input id="rCapa" type="file" accept="image/*" onchange="fotoCapa(this)"></label>
     <label class="campo">Ou use um endereço de imagem<input id="rCapaUrl" placeholder="https://… ou img/capa.jpg"></label>
     <label class="campo">Nota em estrelas</label>
@@ -261,7 +261,7 @@ label.campo{display:block;font-size:.82rem;font-weight:800;color:var(--pl-muted)
     <button class="bt" onclick="salvarAtalhos()">Salvar</button>
   </div>
   <div class="cartao"><h3>📚 Biblioteca <span class="taginha" id="nLivros"></span></h3>
-    <p class="linhafina">Cada linha: <b>Título | Autora | Categoria | Emoji | Status</b></p>
+    <p class="linhafina">Cada linha: <b>Título | Autor (a) | Categoria | Emoji | Status</b></p>
     <textarea id="cLivros" rows="10"></textarea>
     <button class="bt" onclick="salvarLivros()">Salvar</button>
   </div>
