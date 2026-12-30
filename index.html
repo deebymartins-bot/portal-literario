@@ -837,25 +837,16 @@ function salvarResenha(){
   if(!titulo)return toast('Escreva o título do livro');
   if(!rNota)return toast('Escolha a nota em estrelas');
   S.resenhas=S.resenhas||[];
-  const editando=!!rEdit;
-  if(editando){
+  if(rEdit){
     const i=S.resenhas.findIndex(r=>r.nome===rEdit.nome&&r.titulo===rEdit.titulo);
     if(i<0){rEdit=null;return toast('A leitura original não foi encontrada.')}
     const antigo=S.resenhas[i];
     const nova={nome:nome,titulo:titulo,autora:autora,capa:(capa||antigo.capa||rCapaVelha||''),cat:cat,nota:rNota,mes:mes,ano:ano,texto:texto};
     S.resenhas[i]=nova;
     const lv=S.livros.find(l=>l.t.toLowerCase()===String(rEdit.titulo).toLowerCase());
-    if(lv){
-      if(lv.t.toLowerCase()!==titulo.toLowerCase()){lv.t=titulo}
-      lv.c=cat;lv.s='Lido';lv.n=rNota;
-      if(capa)lv.capa=capa;
-      if(autora)lv.a=autora;
-    }
-    gravarEstado();
-    subirResenha(nova);
-    limparFormularioLeitura();
-    toast('Leitura atualizada 💜');render();
-    return;
+    if(lv){lv.t=titulo;lv.c=cat;lv.s='Lido';lv.n=rNota;if(capa)lv.capa=capa;if(autora)lv.a=autora}
+    gravarEstado();subirResenha(nova);limparFormularioLeitura();
+    toast('Leitura atualizada 💜');render();return;
   }
   const igual=S.resenhas.findIndex(r=>r.nome===nome&&r.titulo.toLowerCase()===titulo.toLowerCase());
   const nova={nome:nome,titulo:titulo,autora:autora,capa:capa,cat:cat,nota:rNota,mes:mes,ano:ano,texto:texto};
