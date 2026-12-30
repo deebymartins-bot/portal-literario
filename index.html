@@ -479,7 +479,7 @@ function carregarNuvem(){
     sb.auth.getUser().then(function(g){
       const uid=(g.data&&g.data.user)?g.data.user.id:null;
       const p=S.membros.find(function(x){return x.id===uid});
-      if(p){eu.nome=p.n;eu.guardiao=p.c;eu.xp=num(p.xp,0);eu.fundadora=!!p.fundadora}
+      if(p){eu.nome=(p.n==='Fundadora'?'Débora':p.n);eu.guardiao=p.c;eu.xp=num(p.xp,0);eu.fundadora=!!p.fundadora}
       const el=document.getElementById('euLogada');
       if(uid&&el)el.style.display='block';
       render();
@@ -822,7 +822,10 @@ function responder(k){
   if(qi<S.perguntas.length)return pergunta();
   const v=Object.entries(pts).sort((a,b)=>b[1]-a[1])[0][0];
   eu.guardiao=v;eu.respondidas=S.perguntas.length;
-  toast('Seu guardião é: '+chaveGuar(v).nome+'! 🎉');salvarPerfil(true);ir('guardiao');
+  const naLista=S.membros.find(function(m){return m.n===eu.nome});
+  if(naLista){naLista.c=v}else{S.membros.push({n:eu.nome,c:v,xp:eu.xp})}
+  gravarEstado();subirPerfil();
+  toast('Seu guardião agora é: '+chaveGuar(v).nome+'! 🎉');render();ir('guardiao');
 }
 
 /* --- perfil --- */
@@ -833,6 +836,7 @@ function salvarPerfil(silencioso){
   eu.guardiao=document.getElementById('edGuardiao').value||eu.guardiao;
   const i=souMembro();
   if(i>=0){S.membros[i].xp=eu.xp;S.membros[i].c=eu.guardiao}
+  else{S.membros.push({n:eu.nome,c:eu.guardiao,xp:eu.xp})}
   gravarEstado();subirPerfil();if(!silencioso)toast('Perfil salvo 💜');render();
 }
 function preencherCampos(){
