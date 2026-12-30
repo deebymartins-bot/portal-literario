@@ -479,7 +479,8 @@ function carregarNuvem(){
     sb.auth.getUser().then(function(g){
       const uid=(g.data&&g.data.user)?g.data.user.id:null;
       const p=S.membros.find(function(x){return x.id===uid});
-      if(p){eu.nome=(p.n==='Fundadora'?'Débora':p.n);eu.guardiao=p.c;eu.xp=num(p.xp,0);eu.fundadora=!!p.fundadora}
+      if(p){eu.nome=(p.n==='Fundadora'?'Débora':p.n);eu.guardiao=p.c||eu.guardiao;eu.xp=num(p.xp,0);eu.fundadora=!!p.fundadora;
+        const naL=S.membros.find(function(m){return m.id===p.id});if(naL)naL.c=eu.guardiao;}
       const el=document.getElementById('euLogada');
       if(uid&&el)el.style.display='block';
       render();
@@ -634,16 +635,16 @@ function render(){
   const btns=S.membros.map(x=>'<button class="bt mini '+(x.n===gv.n?'':'sec')+'" onclick="abrirGuardiao(\''+encodeURIComponent(x.n)+'\')">'+textoHTML(x.n)+'</button>').join('');
   document.getElementById('areaGuardiao').innerHTML=
    '<div class="cartao"><p class="linhafina">Guardião de quem?</p><div class="linhabtns" style="margin-bottom:.8rem">'+btns+'</div>'+
-   '<div style="max-width:200px;margin:0 auto .8rem">'+sprite(eu.guardiao,f,'')+'</div>'+
-   '<h2 style="text-align:center">'+textoHTML(gg.nome)+' · '+textoHTML(S.fases[f].n)+'</h2>'+
-   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(gg.casa)+' · '+textoHTML(gg.desc)+'</p>'+
+   '<div style="max-width:200px;margin:0 auto .8rem">'+sprite(gv?gv.c:eu.guardiao,fase(gv?xpDe(gv):eu.xp),'')+'</div>'+
+   '<h2 style="text-align:center">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).nome)+' · '+textoHTML(S.fases[fase(gv?xpDe(gv):eu.xp)].n)+'</h2>'+
+   '<p style="text-align:center;margin-bottom:.8rem" class="linhafina">'+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).casa)+' · '+textoHTML(chaveGuar(gv?gv.c:eu.guardiao).desc)+'</p>'+
    blocoProgresso()+
    '<h3 style="margin-top:1rem">📖 Registrado no Guardião</h3>'+
    (function(){const minhas=resenhas().filter(r=>r.nome===(gv?gv.n:''));
      if(!minhas.length)return '<p class="vazio">Nenhuma leitura registrada por esta integrante ainda.</p>';
      return blocoResenha(minhas[0])})()+
    '<h3 style="margin-top:1rem">🌱 Como funciona o crescimento</h3>'+
-   S.fases.map((x,i)=>'<div class="etapa">'+sprite(eu.guardiao,i,i>f?'travado':'')+
+   S.fases.map((x,i)=>'<div class="etapa">'+sprite(gv?gv.c:eu.guardiao,i,i>fase(gv?xpDe(gv):eu.xp)?'travado':'')+
      '<div><b>'+(i+1)+'. '+textoHTML(x.n)+'</b>'+(i>f?' 🔒':'')+'<br><span class="linhafina">'+textoHTML(x.d)+'</span><br>'+
      '<span class="taginha">'+(i===0?'Início':x.xp+' XP')+'</span></div></div>').join('')+
    '<div class="linhabtns" style="margin-top:1rem;justify-content:center">'+
